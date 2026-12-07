@@ -2,6 +2,15 @@
 
 Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzhledu (mezery, odsazení) se sem nepíšou.
 
+## 7. 12. 2026
+
+- Testovací verze (?sjtest=1): facelift popisů ze šablony sjx (46 produktů), bez úprav HTML v Shoptetu. Pro zákazníky beze změny, kód v test/sj-test.js a test/sj-test.css.
+  - Rozložení a texty zůstávají. Úvodní lišta je místo pruhu s oranžovým okrajem 3 dlaždice s ikonou (od 801 px vedle sebe s ikonou nahoře, pod tím pod sebou).
+  - Karta Skvěle se hodí na má místo šipek ikonu podle místa (garáž, posilovna, servis, sklad, prodejna), ostatní seznamy v kartách oranžovou fajfku.
+  - Výhody mají místo kroužku s fajfkou ikonu podle textu (pokládka, údržba, výroba, protiskluz, teplo, vlhkost, vibrace, záruka...). Co nesedí, má fajfku.
+  - Tooltip (i) u výhody pokládky vždy, u údržby jen když popis zmiňuje PUR lak, u odvětrávání jen když popis zmiňuje ventilační kanálky. Na počítači bublina po najetí myší nebo kliknutí, na mobilu se rozbalí pod položkou.
+  - 35 setům Style, kterým v Shoptetu chybí obal <div class="sjx">, ho doplní na .basic-description. Mají pak petrolejové nadpisy jako ostatní popisy, dnes černé.
+
 ## 28. 10. 2026
 
 - Záložka Časté dotazy na kartě vinylových produktů, hned za Popisem, je pro všechny zákazníky, předtím jen v testovací verzi. Kód je v js/simplejack.js, styly v css/simplejack.css.

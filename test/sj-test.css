@@ -1,5 +1,6 @@
 /* SimpleJack - testovací verze. Načítá se jen v prohlížeči, kde je zapnutý test (?sjtest=1, viz js/simplejack.js).
-   Teď v ní jsou doplňky k podlaze pod blokem Do košíku (od 29. 10. 2026) a štítek Testovací verze.
+   Teď v ní jsou doplňky k podlaze pod blokem Do košíku (od 29. 10. 2026), facelift popisů ze šablony sjx (od 7. 12. 2026)
+   a štítek Testovací verze.
    Kalkulátor plochy a sleva jsou od 24. 10. 2026 pro všechny, záložka Časté dotazy a kratší názvy záložek
    od 28. 10. 2026. Obojí je v css/simplejack.css a js/simplejack.js. */
 
@@ -48,3 +49,72 @@ html.sj-test #product-detail-form .sj-acc__qty button:focus-visible, html.sj-tes
   html.sj-test #product-detail-form .sj-acc__qty button { flex-basis: 24px; width: 24px; }
   html.sj-test #product-detail-form .sj-acc__add { width: 64px; }
 }
+
+/* --- Facelift popisů ze šablony sjx (test/sj-test.js, od 7. 12. 2026) ---
+   Stejné rozložení a texty, ikony místo šipek a fajfek (oranžová --sj-accent jako lišta výhod webu), úvodní lišta jako
+   3 dlaždice, tooltip (i) u vybraných výhod. Ikony jsou SVG v masce, barvu bere z background-color. */
+html.sj-test .sjx [class*="sjx-i-"]::before { content: ""; display: block; flex: none; width: 24px; height: 24px; margin: 0; font-size: 0; background-color: var(--sj-accent, #f08a3c); -webkit-mask: var(--sjx-ico) center / contain no-repeat; mask: var(--sjx-ico) center / contain no-repeat; }
+
+/* úvodní lišta: 3 samostatné dlaždice bez oranžového okraje; od 801 px vedle sebe s ikonou nahoře, pod tím pod sebou s ikonou vlevo */
+html.sj-test .sjx .sjx-strip { gap: 10px; padding: 0; background: none; border-left: 0; }
+html.sj-test .sjx .sjx-strip > div[class*="sjx-i-"] { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 12px 14px; background: var(--sj-bg); font-size: 17px; line-height: 1.3; }
+html.sj-test .sjx .sjx-strip > div[class*="sjx-i-"]::before { grid-row: span 2; width: 28px; height: 28px; }
+html.sj-test .sjx .sjx-strip > div[class*="sjx-i-"] small { margin-top: 3px; font-size: 14px; }
+@media (min-width: 801px) {
+  html.sj-test .sjx .sjx-strip > div[class*="sjx-i-"] { display: block; padding: 16px 18px; }
+  html.sj-test .sjx .sjx-strip > div[class*="sjx-i-"]::before { width: 30px; height: 30px; margin: 0 0 10px; }
+  html.sj-test .sjx .sjx-strip > div[class*="sjx-i-"] small { margin-top: 4px; }
+}
+@media (max-width: 600px) { html.sj-test .sjx .sjx-strip { gap: 6px; } }
+
+/* karty: víc vzduchu, v seznamech ikona místo šipky Shoptetu */
+html.sj-test .sjx .card { padding: 16px 20px; }
+html.sj-test .sjx .card > :last-child { margin-bottom: 0 !important; }
+html.sj-test .sjx .card ul { list-style: none; margin: 14px 0; padding: 0; }
+html.sj-test .sjx .card ul > li[class*="sjx-i-"] { position: relative; margin: 0 0 10px; padding-left: 36px; line-height: 1.45; }
+html.sj-test .sjx .card ul > li[class*="sjx-i-"]::before { position: absolute; left: 0; top: 0; }
+html.sj-test .sjx .card ul > li.sjx-i-check { padding-left: 32px; }
+html.sj-test .sjx .card ul > li.sjx-i-check::before { width: 20px; height: 20px; top: 2px; }
+
+/* výhody: konkrétní ikona místo kroužku s fajfkou; u vybraných tooltip (details: vpravo i, bublina nebo rozbalení) */
+html.sj-test .sjx .sjx-benefit > .icon-circle { display: none; }
+html.sj-test .sjx div.sjx-benefit[class*="sjx-i-"] { gap: 12px; padding: 12px 14px; }
+html.sj-test .sjx details.sjx-benefit { position: relative; display: block; padding: 0; }
+html.sj-test .sjx details.sjx-benefit > summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) 18px; column-gap: 12px; align-items: center; padding: 12px 14px; list-style: none; cursor: pointer; font-weight: 400; }
+html.sj-test .sjx details.sjx-benefit > summary::-webkit-details-marker { display: none; }
+html.sj-test .sjx details.sjx-benefit > summary::before { grid-column: 1; grid-row: 1; }
+html.sj-test .sjx details.sjx-benefit > summary::after { content: "i"; grid-column: 3; grid-row: 1; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid var(--sj-ink-muted); border-radius: 50%; color: var(--sj-ink-muted); font: italic 700 11px/15px Georgia, serif; text-align: center; }
+html.sj-test .sjx details.sjx-benefit[open] > summary::after, html.sj-test .sjx details.sjx-benefit > summary:hover::after { border-color: var(--sj-brand); background: var(--sj-brand); color: #fff; }
+html.sj-test .sjx .sjx-tip { display: none; font-size: 14px; line-height: 1.45; font-weight: 400; cursor: default; }
+html.sj-test .sjx details.sjx-benefit[open] .sjx-tip { display: block; }
+@media (min-width: 601px) {
+  html.sj-test .sjx .sjx-tip { position: absolute; left: 8px; right: 8px; bottom: calc(100% + 10px); z-index: 5; padding: 12px 14px; background: var(--sj-brand); color: #fff; box-shadow: 0 8px 24px rgba(10, 40, 50, .22); }
+  html.sj-test .sjx .sjx-tip::after { content: ""; position: absolute; top: 100%; right: 14px; border: 8px solid transparent; border-top-color: var(--sj-brand); }
+}
+@media (min-width: 601px) and (hover: hover) { html.sj-test .sjx details.sjx-benefit > summary:hover .sjx-tip { display: block; } }
+@media (max-width: 600px) { html.sj-test .sjx .sjx-tip { grid-column: 2 / 4; grid-row: 2; padding: 6px 0 2px; color: var(--sj-ink-muted); } }
+
+/* ikony (stejné jako popisy/ikony/*.svg) */
+html.sj-test .sjx-i-puzzle{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h4a2.5 2.5 0 1 1 4 0h4v4a2.5 2.5 0 1 1 0 4v4H4z'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-tiles{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-factory{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 21h20M3 21V10l5 3.5V10l5 3.5V10l5 3.5V4h3v17'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-warranty{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-weight{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9h11l3 12h-17z'/%3E%3Cpath d='M9 9a3 3 0 1 1 6 0'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-layers{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2 2 7l10 5 10-5z'/%3E%3Cpath d='m2 17 10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-recycle{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 4v6h-6M1 20v-6h6'/%3E%3Cpath d='M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-sparkle{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'/%3E%3Cpath d='M19 15v4M17 17h4M5 3v3M3.5 4.5h3'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-slip{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 17h20v-1.6a2.4 2.4 0 0 0-1.9-2.35L15.5 12 13 7H9.2l-.7 2.2H5.6L4.6 7H2zM4 21h2M9 21h2M14 21h2M19 21h1'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-heating{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3c-1.3 1.3-1.3 2.7 0 4s1.3 2.7 0 4M12 3c-1.3 1.3-1.3 2.7 0 4s1.3 2.7 0 4M17 3c-1.3 1.3-1.3 2.7 0 4s1.3 2.7 0 4M3 16h18M3 20h18'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-air{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-damping{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='2.00 12.00 2.25 10.94 2.50 9.97 2.75 9.09 3.00 8.33 3.25 7.69 3.50 7.17 3.75 6.77 4.00 6.50 4.25 6.36 4.50 6.33 4.75 6.41 5.00 6.60 5.25 6.88 5.50 7.24 5.75 7.67 6.00 8.15 6.25 8.68 6.50 9.24 6.75 9.82 7.00 10.40 7.25 10.98 7.50 11.54 7.75 12.07 8.00 12.57 8.25 13.03 8.50 13.44 8.75 13.79 9.00 14.09 9.25 14.33 9.50 14.51 9.75 14.63 10.00 14.69 10.25 14.69 10.50 14.65 10.75 14.55 11.00 14.41 11.25 14.24 11.50 14.03 11.75 13.80 12.00 13.54 12.25 13.27 12.50 13.00 12.75 12.72 13.00 12.45 13.25 12.18 13.50 11.93 13.75 11.69 14.00 11.48 14.25 11.29 14.50 11.12 14.75 10.99 15.00 10.88 15.25 10.80 15.50 10.74 15.75 10.72 16.00 10.72 16.25 10.75 16.50 10.79 16.75 10.86 17.00 10.95 17.25 11.05 17.50 11.16 17.75 11.28 18.00 11.41 18.25 11.54 18.50 11.68 18.75 11.81 19.00 11.93 19.25 12.05 19.50 12.16 19.75 12.26 20.00 12.35 20.25 12.43 20.50 12.49 20.75 12.54 21.00 12.58 21.25 12.60 21.50 12.61 21.75 12.61 22.00 12.59'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-clock{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-bolt{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 3 14h9l-1 8 10-12h-9z'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-shield{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-flame{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22c-4.1 0-7-2.9-7-6.6 0-2.9 1.6-4.9 3.6-6.6.2 1.8 1.1 3 2.4 3.4-.4-3.6 1-7.2 4-10.2.3 4.3 6 6.9 6 13.1 0 4.2-3.4 6.9-9 6.9z'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-car{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 17.5H2V12l2.5-6.5h11l4.5 6.5h1a1 1 0 0 1 1 1v4.5h-2.5M9.5 17.5h5M2 12h18'/%3E%3Ccircle cx='7' cy='17.5' r='2.5'/%3E%3Ccircle cx='17' cy='17.5' r='2.5'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-wrench{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-dumbbell{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6h3v12H5zM16 6h3v12h-3zM8 12h8M2.5 9v6M21.5 9v6'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-warehouse{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 21V8l10-5 10 5v13'/%3E%3Cpath d='M6 21v-9h12v9M6 15h12M6 18h12'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-users{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-home{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10 12 3l9 7v11H3z'/%3E%3Cpath d='M9 21v-7h6v7'/%3E%3C/svg%3E")}
+html.sj-test .sjx-i-check{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
