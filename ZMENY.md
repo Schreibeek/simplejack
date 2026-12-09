@@ -2,6 +2,11 @@
 
 Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzhledu (mezery, odsazení) se sem nepíšou.
 
+## 9. 12. 2026
+
+- Stavebnice popisů produktů (popisy/): stránka pro agenturu, SimpleJack a AI s bloky podle typu produktu, náhledy a HTML ke zkopírování, pravidla pro AI v popisy/pravidla.md. Generuje ji popisy/build_popisy.py.
+- Testovací verze (?sjtest=1): facelift nechá ikonu, kterou autor popisu zadal sám (třída sjx-i-*), a ručně napsaný tooltip (details.sjx-benefit). Karta Skvěle se hodí na bez druhé karty je přes celou šířku.
+
 ## 7. 12. 2026
 
 - Testovací verze (?sjtest=1): facelift popisů ze šablony sjx (46 produktů), bez úprav HTML v Shoptetu. Pro zákazníky beze změny, kód v test/sj-test.js a test/sj-test.css.

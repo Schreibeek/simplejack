@@ -442,13 +442,17 @@
       b.setAttribute('data-sjx-face', '1');
       if (!b.classList.contains('sjx') && !qs('.sjx', b) && !b.closest('.sjx')) b.classList.add('sjx');
       var all = plain(b.textContent);
-      qsa('.sjx-strip > div', b).forEach(function (e) { e.classList.add('sjx-i-' + pick(SJX_STRIP, e.textContent)); n++; });
+      // ikonu, kterou autor popisu zadal sám (třída sjx-i-*), skript nemění; ručně napsaný tooltip (details.sjx-benefit) také ne
+      function hasIco(e) { return /(^|\s)sjx-i-/.test(e.className); }
+      qsa('.sjx-strip > div', b).forEach(function (e) { if (!hasIco(e)) e.classList.add('sjx-i-' + pick(SJX_STRIP, e.textContent)); n++; });
       qsa('.card', b).forEach(function (c) {
         var h = qs('h3, h4', c), use = h && /hodi/.test(plain(h.textContent));
-        qsa('ul > li', c).forEach(function (li) { li.classList.add('sjx-i-' + (use ? pick(SJX_USE, li.textContent) : 'check')); n++; });
+        qsa('ul > li', c).forEach(function (li) { if (!hasIco(li)) li.classList.add('sjx-i-' + (use ? pick(SJX_USE, li.textContent) : 'check')); n++; });
       });
       qsa('.sjx-benefit', b).forEach(function (e) {
-        var t = norm(e.textContent), ico = 'sjx-i-' + pick(SJX_BENEFIT, t), pt = plain(t), tip = null;
+        if (e.tagName === 'DETAILS') { n++; return; }
+        var own = (e.className.match(/(^|\s)(sjx-i-[a-z]+)/) || [])[2];
+        var t = norm(e.textContent), ico = own || 'sjx-i-' + pick(SJX_BENEFIT, t), pt = plain(t), tip = null;
         SJX_TIP.forEach(function (r) { if (!tip && r[0].test(pt) && (!r[1] || r[1].test(all))) tip = r[2]; });
         n++;
         if (!tip) { e.classList.add(ico); return; }
