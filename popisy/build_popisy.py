@@ -48,8 +48,8 @@ BLOCKS = [
   what='Vlevo, kam produkt patří. Vpravo jeden výrazný argument s číslem, nejčastěji záruka.',
   rules=['Karta Skvěle se hodí na: 3 až 5 řádků, každý začíná hlavním typem prostoru. Ikona se doplní podle prvního slova, které pozná: garáž (auto), dílna, servis, hobby (klíč), posilovna (činka), sklad, hala, výroba (hala), prodejna, komerční (lidé), kancelář, pracovna, sklep (dům).',
          'Druhá karta jen tam, kde je fakt s číslem: záruka 12 let (Triton, Lara, Miranda, Lara a Miranda ECO), 10 let (Cosmo, Monos), 5 let (Dagoba). Číslo jde do sjx-badge-pill, text do sjx-badge-text.',
-         'Karta se zárukou je vždy celá: nadpis, odznak s číslem, 2 body a poznámka. Samotný odznak nestačí, karta pak vedle první působí prázdně.',
-         'U záruky 12 let zkopírujte kartu z ukázky beze změny. Texty jsou schválené a platí pro všechny řady s 12 lety.',
+         'Karta se zárukou je vždy celá: nadpis, odznak s číslem, 2 až 3 body a poznámka. Samotný odznak nestačí, karta pak vedle první působí prázdně.',
+         'U záruky 12 let zkopírujte kartu z ukázky. Texty jsou ze schválených popisů Tritonu a Lary. Třetí bod přidejte, jen když ho potvrdí Láďa.',
          'U plastu (10 a 5 let) dodá body a poznámku Láďa. Dokud je nemáte, kartu se zárukou vynechte.',
          'Záruku 2 roky (Eco Triton, většina gumy) nezvýrazňujte. Druhou kartu pak vynechte, první se sama roztáhne přes celou šířku.',
          'Záruku vždy ověřte v adminu produktu nebo u Láďi.'],
@@ -471,7 +471,7 @@ def pravidla():
     L += [f'- `sjx-i-{n}`: {m}' for n, m in ICONS]
     L.append('\n## Kontrola před odevzdáním\n')
     L += ['- Nadpis h2 patří tomuto produktu: typ, SimpleJack, řada a dezén nebo model, bez rozměru.', '- Lišta má přesně 3 položky, výhod je 6 nebo 8.',
-          '- Záruka odpovídá adminu, 2 roky se nezvýrazňují.', '- Karta se zárukou má odznak, 2 body a poznámku, jinak tam není.', '- Video ukazuje tenhle typ produktu, jinak blok chybí.',
+          '- Záruka odpovídá adminu, 2 roky se nezvýrazňují.', '- Karta se zárukou má odznak, 2 až 3 body a poznámku, jinak tam není.', '- Video ukazuje tenhle typ produktu, jinak blok chybí.',
           '- Žádné style="", vlastní třídy, emoji ani dlouhé pomlčky.', '- Každé číslo pochází ze zadaných faktů.']
     return '\n'.join(L) + '\n'
 
