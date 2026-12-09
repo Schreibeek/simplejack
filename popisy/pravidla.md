@@ -1,6 +1,6 @@
 # Stavebnice popisů produktů SimpleJack - pravidla pro AI
 
-Verze 0.1, 9. 12. 2026. Stránka s náhledy: https://schreibeek.github.io/simplejack/popisy/
+Verze 0.2, 9. 12. 2026. Stránka s náhledy: https://schreibeek.github.io/simplejack/popisy/
 
 Píšeš popis produktu pro e-shop simplejack.cz (Shoptet). SimpleJack prodává zátěžové podlahy: vinylové, gumové a plastové dlaždice do garáží, dílen, skladů a posiloven. Výstup je HTML, které se vloží do pole Popis v Shoptetu. Vzhled řeší CSS webu, ty píšeš jen obsah ve třídách níže.
 
@@ -41,7 +41,7 @@ Píšeš popis produktu pro e-shop simplejack.cz (Shoptet). SimpleJack prodává
 
 Každý popis. Název produktu a hlavní sdělení: komu a kam se produkt hodí a proč.
 
-- Nadpis h2.sjx-h2 je přesný název produktu. Nekopírujte ho z jiného produktu (set Style TP12 má dnes nadpis Tritonu).
+- Nadpis h2.sjx-h2: typ produktu, SimpleJack, řada a dezén nebo model. Bez rozměru a bez kódu varianty: Vinylové dlaždice SimpleJack Lara Premium, Gumová podlaha SimpleJack PuzzleGym PG20. Nekopírujte ho z jiného produktu (set Style TP12 má dnes nadpis Tritonu).
 - První věta tučně v <strong>: pro koho a kam. Pak 1 až 2 věty, co produkt umí.
 - Druhý odstavec: materiál a čísla (tloušťka, povrch, varianta s lakem). Čísla tučně.
 - Nejvýš 2 odstavce. Delší vysvětlení patří do tooltipu nebo do dotazů.
@@ -60,7 +60,7 @@ Tři nejsilnější fakta hned pod úvodem. Na počítači 3 dlaždice vedle seb
 
 - Vždy přesně 3 položky.
 - Tvrzení do 5 slov, pod ním v <small> vysvětlení do 8 slov.
-- Ikona se doplní sama podle slov: pokládka nebo puzzle (dílek), dlaždice nebo rozměr (mřížka), výroba (továrna), záruka (štít), zatížení nebo nosnost (závaží), tloušťka (vrstvy), recyklace nebo eco (šipky). Jinak fajfka.
+- Ikona se doplní sama podle slov v hlavním textu položky: pokládka nebo puzzle (dílek), dlaždice nebo rozměr (mřížka), výroba (továrna), záruka (štít), zatížení nebo nosnost (závaží), tloušťka (vrstvy), recyklace nebo eco (šipky). Malý text v <small> rozhoduje, jen když hlavní text nic nenajde. Jinak fajfka.
 - Jinou ikonu zadáte třídou na položce, třeba <div class="sjx-i-weight">. Seznam ikon je níž.
 
 ```html
@@ -76,7 +76,10 @@ Tři nejsilnější fakta hned pod úvodem. Na počítači 3 dlaždice vedle seb
 Vlevo, kam produkt patří. Vpravo jeden výrazný argument s číslem, nejčastěji záruka.
 
 - Karta Skvěle se hodí na: 3 až 5 řádků, každý začíná hlavním typem prostoru. Ikona se doplní podle prvního slova, které pozná: garáž (auto), dílna, servis, hobby (klíč), posilovna (činka), sklad, hala, výroba (hala), prodejna, komerční (lidé), kancelář, pracovna, sklep (dům).
-- Druhá karta jen tam, kde je fakt s číslem: záruka 12 let (Triton, Lara, Miranda), 10 let (Cosmo, Monos), 5 let (Dagoba). Číslo jde do sjx-badge-pill, text do sjx-badge-text.
+- Druhá karta jen tam, kde je fakt s číslem: záruka 12 let (Triton, Lara, Miranda, Lara a Miranda ECO), 10 let (Cosmo, Monos), 5 let (Dagoba). Číslo jde do sjx-badge-pill, text do sjx-badge-text.
+- Karta se zárukou je vždy celá: nadpis, odznak s číslem, 2 body a poznámka. Samotný odznak nestačí, karta pak vedle první působí prázdně.
+- U záruky 12 let zkopírujte kartu z ukázky beze změny. Texty jsou schválené a platí pro všechny řady s 12 lety.
+- U plastu (10 a 5 let) dodá body a poznámku Láďa. Dokud je nemáte, kartu se zárukou vynechte.
 - Záruku 2 roky (Eco Triton, většina gumy) nezvýrazňujte. Druhou kartu pak vynechte, první se sama roztáhne přes celou šířku.
 - Záruku vždy ověřte v adminu produktu nebo u Láďi.
 
@@ -129,7 +132,7 @@ Krátký výčet, který se dá přelétnout očima. Na počítači dva sloupce,
 - 6 nebo 8 výhod, aby mřížka neměla díru. 3 až 6 slov, bez tečky.
 - Jen výhody, které produkt opravdu má. Záruka 12 let jen u řad, které ji mají.
 - Ikona se doplní sama podle slov: pokládka (dílek), údržba (jiskra), výroba (továrna), protiskluz (bota), teplo (topení), vlhkost nebo odvětrání (vzduch), vibrace (vlna), záruka (štít), životnost (hodiny), recyklace (šipky), antistatické (blesk), oheň (plamen), odolnost (štít). Jinak fajfka. Jinou zadáte třídou: <div class="sjx-benefit sjx-i-shield">.
-- Tooltip (i) se doplní sám: u pokládky vždy, u údržby když popis zmiňuje PUR lak, u odvětrávání když zmiňuje ventilační kanálky. Na počítači bublina po najetí myší, na mobilu se rozbalí pod položkou.
+- Tooltip (i) se doplní sám: u pokládky jen u vinylu (text je o zámcích vinylu, u gumy a plastu se nepřidá), u údržby když popis zmiňuje PUR lak, u odvětrávání když zmiňuje ventilační kanálky. Na počítači bublina po najetí myší, na mobilu se rozbalí pod položkou.
 - Vlastní tooltip napište jako <details> (poslední položka v ukázce). Text 1 až 2 věty, jen fakta, která jsou na stránce nebo v adminu. Nejvýš 3 tooltipy na popis.
 
 ```html
@@ -265,9 +268,10 @@ Doplňují se samy podle textu. Jinou ikonu zadej třídou na položce lišty, n
 
 ## Kontrola před odevzdáním
 
-- Nadpis h2 je přesný název tohoto produktu.
+- Nadpis h2 patří tomuto produktu: typ, SimpleJack, řada a dezén nebo model, bez rozměru.
 - Lišta má přesně 3 položky, výhod je 6 nebo 8.
 - Záruka odpovídá adminu, 2 roky se nezvýrazňují.
+- Karta se zárukou má odznak, 2 body a poznámku, jinak tam není.
 - Video ukazuje tenhle typ produktu, jinak blok chybí.
 - Žádné style="", vlastní třídy, emoji ani dlouhé pomlčky.
 - Každé číslo pochází ze zadaných faktů.

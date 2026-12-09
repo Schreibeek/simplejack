@@ -408,7 +408,7 @@
      - úvodní lišta .sjx-strip: místo pruhu s oranžovým okrajem 3 dlaždice s ikonou podle textu,
      - karta Skvěle se hodí na: ikona podle místa místo šipky, ostatní seznamy v kartách fajfka,
      - výhody .sjx-benefit: ikona podle textu místo kroužku s fajfkou. Co nesedí na žádné slovo, má fajfku.
-     Tooltip s vysvětlením u výhody pokládky vždy, u údržby jen když popis zmiňuje PUR lak, u odvětrávání jen když popis
+     Tooltip s vysvětlením u výhody pokládky (ne u gumy a plastu), u údržby jen když popis zmiňuje PUR lak, u odvětrávání jen když popis
      zmiňuje ventilační kanálky. Je to <details>: vpravo (i), na počítači bublina po najetí myší nebo kliknutí, na mobilu
      se rozbalí pod položkou. Popisy bez obalu <div class="sjx"> (35 setů Style) ho dostanou na .basic-description. */
   var SJX_STRIP = [
@@ -426,9 +426,9 @@
     [/sklad|haly|manufaktur|vyrob/, 'warehouse'], [/prodejn|obchod|showroom|komercn|uceb|vystav|terminal|cekar/, 'users'],
     [/kancelar|pracovn|zasedac|chodb|pradel|zazemi|satn|hygien|recepc|vstup|sklep/, 'home']
   ];
-  // [text výhody, podmínka v celém popisu (null = vždy), vysvětlení]
+  // [text výhody, podmínka v celém popisu (null = vždy), vysvětlení, výjimka (popis nebo název produktu, kde tooltip nebude)]
   var SJX_TIP = [
-    [/pokladk/, null, 'Zámky do sebe zacvaknete bez lepení. Stačí rovný podklad a pokládáte postupně, prostor nemusíte odstavit.'],
+    [/pokladk/, null, 'Zámky do sebe zacvaknete bez lepení. Stačí rovný podklad a pokládáte postupně, prostor nemusíte odstavit.', /gumov|plastov|pryz/],
     [/udrzb/, /\bpur\b/, 'Do náročných provozů je varianta s matným PUR lakem. Zvedá odolnost povrchu a usnadňuje čištění.'],
     [/vlhk|odvetr/, /ventilacn/, 'Ventilační kanálky na spodní straně nechají podklad větrat. Vlhkost se nedrží, nic nezahnívá ani nezapáchá.']
   ];
@@ -441,10 +441,18 @@
       if (!qs('.sjx-strip, .sjx-benefits, .sjx-duo, .sjx-hero', b)) return;
       b.setAttribute('data-sjx-face', '1');
       if (!b.classList.contains('sjx') && !qs('.sjx', b) && !b.closest('.sjx')) b.classList.add('sjx');
-      var all = plain(b.textContent);
+      var h1 = qs('h1'), all = plain(b.textContent + ' ' + (h1 ? h1.textContent : ''));
       // ikonu, kterou autor popisu zadal sám (třída sjx-i-*), skript nemění; ručně napsaný tooltip (details.sjx-benefit) také ne
       function hasIco(e) { return /(^|\s)sjx-i-/.test(e.className); }
-      qsa('.sjx-strip > div', b).forEach(function (e) { if (!hasIco(e)) e.classList.add('sjx-i-' + pick(SJX_STRIP, e.textContent)); n++; });
+      // ikona lišty podle hlavního textu, malý text <small> rozhoduje, jen když hlavní nic nenajde
+      qsa('.sjx-strip > div', b).forEach(function (e) {
+        if (!hasIco(e)) {
+          var sm = qs('small', e), k = pick(SJX_STRIP, sm ? e.textContent.replace(sm.textContent, '') : e.textContent);
+          if (k === 'check' && sm) k = pick(SJX_STRIP, sm.textContent);
+          e.classList.add('sjx-i-' + k);
+        }
+        n++;
+      });
       qsa('.card', b).forEach(function (c) {
         var h = qs('h3, h4', c), use = h && /hodi/.test(plain(h.textContent));
         qsa('ul > li', c).forEach(function (li) { if (!hasIco(li)) li.classList.add('sjx-i-' + (use ? pick(SJX_USE, li.textContent) : 'check')); n++; });
@@ -453,7 +461,7 @@
         if (e.tagName === 'DETAILS') { n++; return; }
         var own = (e.className.match(/(^|\s)(sjx-i-[a-z]+)/) || [])[2];
         var t = norm(e.textContent), ico = own || 'sjx-i-' + pick(SJX_BENEFIT, t), pt = plain(t), tip = null;
-        SJX_TIP.forEach(function (r) { if (!tip && r[0].test(pt) && (!r[1] || r[1].test(all))) tip = r[2]; });
+        SJX_TIP.forEach(function (r) { if (!tip && r[0].test(pt) && (!r[1] || r[1].test(all)) && !(r[3] && r[3].test(all))) tip = r[2]; });
         n++;
         if (!tip) { e.classList.add(ico); return; }
         var det = d.createElement('details'), sum = d.createElement('summary'), sp = d.createElement('span');

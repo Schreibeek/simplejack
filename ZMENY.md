@@ -6,6 +6,8 @@ Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzh
 
 - Stavebnice popisů produktů (popisy/): stránka pro agenturu, SimpleJack a AI s bloky podle typu produktu, náhledy a HTML ke zkopírování, pravidla pro AI v popisy/pravidla.md. Generuje ji popisy/build_popisy.py.
 - Testovací verze (?sjtest=1): facelift nechá ikonu, kterou autor popisu zadal sám (třída sjx-i-*), a ručně napsaný tooltip (details.sjx-benefit). Karta Skvěle se hodí na bez druhé karty je přes celou šířku.
+- Stavebnice popisů 0.2 po testu s AI: pravidlo pro nadpis podle schváleného vzoru, karta se zárukou vždy celá (odznak, 2 body, poznámka), jinak se vynechá.
+- Testovací verze (?sjtest=1): ikona v úvodní liště se řídí hlavním textem položky, malý text až když hlavní nic nenajde. Tooltip u pokládky se nepřidá u gumy a plastu.
 
 ## 7. 12. 2026
 
