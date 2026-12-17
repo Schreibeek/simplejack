@@ -1016,7 +1016,8 @@
       det.setAttribute('data-sj-o', m ? m.o : 999);
       groups[m ? m.s : gen].push(det);
     });
-    var before = all[0];
+    var before = d.createComment('sj-faq-sekce');
+    box.insertBefore(before, all[0]);
     groups.forEach(function (g, i) {
       if (!g.length) return;
       g.sort(function (x, y) { return x.getAttribute('data-sj-o') - y.getAttribute('data-sj-o'); });
