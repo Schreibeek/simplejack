@@ -5,7 +5,7 @@ Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzh
 ## 17. 12. 2026
 
 - Přejmenované dostupnosti v administraci Shoptetu (Freelo 33265273, odsouhlasil Láďa): Skladem - externí sklad je teď Skladem, dosavadní Skladem (vlastní sklad, systémová) je Na skladě. Lhůty, barvy a hlášení pro Google beze změny. Od tohohle dne porovnávat přidání do košíku z detailu produktu před a po.
-- Testovací verze (?sjtest=1): u produktu s variantami ukazují řádky Dostupnost a Můžeme doručit do už před výběrem varianty dostupnost a termín varianty, kterou můžeme doručit nejdřív (místo Zvolte variantu). Po výběru varianty jsou vidět její skutečné hodnoty jako dřív, řádek Kód zůstává do výběru schovaný. U Triton Positron je to Skladem a 22. 12. 2026, i když 6 variant s PU lakem je Na objednávku.
+- Testovací verze (?sjtest=1): u produktu s variantami ukazují řádky Dostupnost a Můžeme doručit do už před výběrem varianty dostupnost a termín varianty, kterou můžeme doručit nejdřív (místo Zvolte variantu). Po výběru varianty jsou vidět její skutečné hodnoty jako dřív, řádek Kód zůstává do výběru schovaný. U Triton Positron je to Skladem a 22. 12. 2026, i když 6 barev (světle zelená, burgundy, fialová, modrá elektra, světle modrá, bílá) je Na objednávku s termínem 13. 1. 2027.
 
 ## 9. 12. 2026
 
