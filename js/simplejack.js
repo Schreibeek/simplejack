@@ -26,6 +26,50 @@
   document.body.appendChild(js);
 })();
 
+// Detail produktu: dostupnost a termín doručení před výběrem varianty (Freelo 33265273). Zatím jen v testovací verzi.
+// Shoptet u produktu s variantami ukazuje v řádcích Dostupnost a Můžeme doručit do jen „Zvolte variantu“.
+// Místo toho ukáže dostupnost a termín varianty, kterou můžeme doručit nejdřív (u většiny produktů Skladem).
+// Mění jen výchozí text Shoptetu (.default-variant), po výběru varianty jsou vidět její skutečné hodnoty jako dřív.
+// Řádek Kód zůstává do výběru varianty schovaný. Když žádná varianta termín nemá (Na dotaz, Vyprodáno), zůstane
+// Zvolte variantu. Běží hned při načtení skriptu v zápatí (ne až po DOMContentLoaded), aby text neproblikl.
+(function () {
+  var on = false;
+  try { on = localStorage.getItem('sjtest') === '1'; } catch (e) {}
+  if (!on) return;
+  var d = document;
+  function qs(sel, ctx) { return (ctx || d).querySelector(sel); }
+  function qsa(sel, ctx) { return Array.prototype.slice.call((ctx || d).querySelectorAll(sel)); }
+  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  // číslo varianty je samostatná třída u .choose-variant (choose-variant no-display 3)
+  function idx(e) { var m = /(?:^|\s)(\d+)(?=\s|$)/.exec(e.className); return m ? m[1] : null; }
+  function day(s) { var m = /(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/.exec(s); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : NaN; }
+  function run(table) {
+    var rows = qsa('tr', table);
+    function row(re) { return rows.filter(function (tr) { var th = qs('th', tr); return th && re.test(th.textContent); })[0] || null; }
+    var avRow = row(/dostupnost/i), dtRow = qs('tr.delivery-time-row', table) || row(/doru[čc]it/i);
+    var avDef = avRow && qs('.choose-variant.default-variant', avRow), dtDef = dtRow && qs('.choose-variant.default-variant', dtRow);
+    if (!avDef || !dtDef) return;
+    var best = null;
+    qsa('.choose-variant', dtRow).forEach(function (s) {
+      if (s === dtDef) return;
+      var i = idx(s), t = day(s.textContent);
+      if (i !== null && t > 0 && (!best || t < best.t)) best = { i: i, t: t, date: norm(s.textContent) };
+    });
+    if (!best) return;
+    var av = qsa('.choose-variant', avRow).filter(function (s) { return s !== avDef && idx(s) === best.i; })[0];
+    var label = av && qs('.availability-label', av);
+    if (!label) return;
+    avDef.innerHTML = '';
+    avDef.appendChild(label.cloneNode(true));
+    dtDef.textContent = best.date;
+    try { console.info('[sj-detail] dostupnost před výběrem varianty: ' + norm(label.textContent) + ', doručení do ' + best.date + ' (varianta ' + best.i + ')'); } catch (x) {}
+  }
+  var table = qs('#product-detail-form table.detail-parameters');
+  if (!table) return;
+  try { run(table); } catch (e) {}
+  table.classList.add('sj-av-done');
+})();
+
 // Filtr v parametrických kategoriích defaultně zavřený
 // Shoptet bere přednastavený filtr parametrické kategorie jako aktivní, a proto filtr sám otevře.
 // Běžné kategorie a stránky, kde si zákazník už něco vyfiltroval, se nemění.

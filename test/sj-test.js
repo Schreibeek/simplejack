@@ -1,6 +1,7 @@
 /* SimpleJack - testovací verze. Načítá se jen v prohlížeči, kde je zapnutý test (?sjtest=1, viz js/simplejack.js).
-   Teď v ní jsou doplňky k podlaze pod blokem Do košíku (od 29. 10. 2026), facelift popisů (od 7. 12. 2026), dostupnost
-   a termín doručení před výběrem varianty (od 17. 12. 2026) a štítek Testovací verze s odkazem na vypnutí.
+   Teď v ní jsou doplňky k podlaze pod blokem Do košíku (od 29. 10. 2026), facelift popisů (od 7. 12. 2026)
+   a štítek Testovací verze s odkazem na vypnutí. Dostupnost a termín před výběrem varianty (test od 17. 12. 2026)
+   je kvůli rychlosti přímo v js/simplejack.js, zapnutá jen v testovací verzi.
    Kalkulátor plochy a sleva jsou od 24. 10. 2026 pro všechny, záložka Časté dotazy a kratší názvy záložek
    od 28. 10. 2026. Obojí je v js/simplejack.js. */
 (function () {
@@ -473,49 +474,12 @@
     if (n) log('facelift popisu: ikony u ' + n + ' položek, tooltipy ' + tips);
   }
 
-  /* ---------- Dostupnost a termín doručení před výběrem varianty (od 17. 12. 2026 v testu, Freelo 33265273) ----------
-     Shoptet u produktu s variantami ukazuje v řádcích Dostupnost a Můžeme doručit do jen „Zvolte variantu“.
-     Místo toho ukáže dostupnost a termín varianty, kterou můžeme doručit nejdřív (u většiny produktů Skladem).
-     Upravuje jen výchozí text Shoptetu (.default-variant), takže po výběru varianty jsou vidět její skutečné hodnoty
-     jako dřív. Řádek Kód zůstává do výběru varianty schovaný (js/simplejack.js). Když žádná varianta termín nemá
-     (Na dotaz, Vyprodáno), zůstane Zvolte variantu. */
-  function variantAvailability(form) {
-    var rows = qsa('table.detail-parameters tr', form);
-    function row(re) { return rows.filter(function (tr) { var th = qs('th', tr); return th && re.test(th.textContent); })[0] || null; }
-    var avRow = row(/dostupnost/i), dtRow = qs('tr.delivery-time-row', form) || row(/doru[čc]it/i);
-    var avDef = avRow && qs('.choose-variant.default-variant', avRow), dtDef = dtRow && qs('.choose-variant.default-variant', dtRow);
-    if (!avDef || !dtDef) return;
-    // číslo varianty je samostatná třída u .choose-variant (choose-variant no-display 3)
-    function idx(e) { var m = /(?:^|\s)(\d+)(?=\s|$)/.exec(e.className); return m ? m[1] : null; }
-    function day(s) { var m = /(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/.exec(s); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : NaN; }
-    var best = null;
-    qsa('.choose-variant', dtRow).forEach(function (s) {
-      if (s === dtDef) return;
-      var i = idx(s), t = day(s.textContent);
-      if (i !== null && t > 0 && (!best || t < best.t)) best = { i: i, t: t, date: norm(s.textContent) };
-    });
-    if (!best) return;
-    var av = qsa('.choose-variant', avRow).filter(function (s) { return s !== avDef && idx(s) === best.i; })[0];
-    var label = av && qs('.availability-label', av);
-    if (!label) return;
-    avDef.innerHTML = '';
-    avDef.appendChild(label.cloneNode(true));
-    dtDef.textContent = best.date;
-    avDef.classList.add('sj-av-preview');
-    dtDef.classList.add('sj-av-preview');
-    log('dostupnost před výběrem varianty: ' + norm(label.textContent) + ', doručení do ' + best.date + ' (varianta ' + best.i + ')');
-  }
-
   onReady(function () {
     badge();
     try {
       var form = d.getElementById('product-detail-form');
       if (form && d.body.classList.contains('type-detail')) accessories(form);
     } catch (e) { log('doplňky: chyba', e); }
-    try {
-      var pform = d.getElementById('product-detail-form');
-      if (pform && d.body.classList.contains('type-detail')) variantAvailability(pform);
-    } catch (e) { log('dostupnost: chyba', e); }
     try { sjxFacelift(); } catch (e) { log('facelift popisu: chyba', e); }
   });
 })();
