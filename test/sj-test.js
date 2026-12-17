@@ -1,7 +1,7 @@
 /* SimpleJack - testovací verze. Načítá se jen v prohlížeči, kde je zapnutý test (?sjtest=1, viz js/simplejack.js).
    Teď v ní jsou doplňky k podlaze pod blokem Do košíku (od 29. 10. 2026), facelift popisů (od 7. 12. 2026)
-   a štítek Testovací verze s odkazem na vypnutí. Dostupnost a termín před výběrem varianty (test od 17. 12. 2026)
-   je kvůli rychlosti přímo v js/simplejack.js, zapnutá jen v testovací verzi.
+   a štítek Testovací verze s odkazem na vypnutí. Dostupnost a termín před výběrem varianty jsou od 17. 12. 2026
+   pro všechny v js/simplejack.js.
    Kalkulátor plochy a sleva jsou od 24. 10. 2026 pro všechny, záložka Časté dotazy a kratší názvy záložek
    od 28. 10. 2026. Obojí je v js/simplejack.js. */
 (function () {

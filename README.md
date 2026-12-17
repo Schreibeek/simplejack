@@ -3,7 +3,7 @@
 Vlastní CSS, JS a zálohy pro e-shop simplejack.cz (Shoptet).
 
 - css/simplejack.css - vlastní styly, načítá se v záhlaví Shoptetu
-- js/simplejack.js - vlastní skripty, načítá se v zápatí Shoptetu: přepínač testovací verze, filtr v parametrických kategoriích, detail produktu (kalkulátor plochy, množstevní sleva, cena v bloku Do košíku, řádek Kód)
+- js/simplejack.js - vlastní skripty, načítá se v zápatí Shoptetu: přepínač testovací verze, filtr v parametrických kategoriích, detail produktu (kalkulátor plochy, množstevní sleva, cena v bloku Do košíku, řádek Kód, dostupnost a termín doručení před výběrem varianty)
 - zalohy/ - zálohy stránek a HTML kódů
 - ZMENY.md - co se na webu změnilo a kdy (nové záznamy nahoru)
 - popisy/ - stavebnice popisů produktů (index.html pro lidi, pravidla.md pro AI); po úpravě spustit python3 popisy/build_popisy.py

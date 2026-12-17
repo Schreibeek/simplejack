@@ -26,16 +26,14 @@
   document.body.appendChild(js);
 })();
 
-// Detail produktu: dostupnost a termín doručení před výběrem varianty (Freelo 33265273). Zatím jen v testovací verzi.
+// Detail produktu: dostupnost a termín doručení před výběrem varianty (Freelo 33265273).
+// Pro všechny od 17. 12. 2026 (předtím testovací verze).
 // Shoptet u produktu s variantami ukazuje v řádcích Dostupnost a Můžeme doručit do jen „Zvolte variantu“.
 // Místo toho ukáže dostupnost a termín varianty, kterou můžeme doručit nejdřív (u většiny produktů Skladem).
 // Mění jen výchozí text Shoptetu (.default-variant), po výběru varianty jsou vidět její skutečné hodnoty jako dřív.
 // Řádek Kód zůstává do výběru varianty schovaný. Když žádná varianta termín nemá (Na dotaz, Vyprodáno), zůstane
 // Zvolte variantu. Běží hned při načtení skriptu v zápatí (ne až po DOMContentLoaded), aby text neproblikl.
 (function () {
-  var on = false;
-  try { on = localStorage.getItem('sjtest') === '1'; } catch (e) {}
-  if (!on) return;
   var d = document;
   function qs(sel, ctx) { return (ctx || d).querySelector(sel); }
   function qsa(sel, ctx) { return Array.prototype.slice.call((ctx || d).querySelectorAll(sel)); }
