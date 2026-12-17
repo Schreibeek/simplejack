@@ -496,7 +496,11 @@
    Materiál se bere z názvu, drobečkové navigace a kategorie (jako dnes), když tam není, z parametru Materiál.
    Jen produkty, které mají hlavní kategorii ve větvi Podlahy (ne Rohože, Podložky a koberce, Střecha), a ne podložky pod motorku.
    Dokud na FAQ stránce nadpisy nejsou, použije se navržené rozdělení FAQ_DRAFT (podle textu otázky) a v testu ho ukáže
-   i samotná FAQ stránka. Ostrou záložku z js/simplejack.js test odstraní a postaví tuhle. */
+   i samotná FAQ stránka. Ostrou záložku z js/simplejack.js test odstraní a postaví tuhle.
+   Ukázka pro Davida (17. 12.): FAQ_DRAFT má i ukázkové sekce Gumové podlahy, Plastové dlažby a Dětská hřiště se 3 vymyšlenými
+   otázkami bez odpovědi, označenými štítkem Ukázka (na FAQ stránce i v záložce). Na FAQ stránce je nad sekcemi přepínač
+   Všechny / Vinyl / Guma / Plast / Dětská hřiště, sestavený z nadpisů sekcí; vybraná podlaha ukáže svoje sekce a obecné.
+   Adresa s #vinyl, #guma, #plast nebo #detska-hriste ho rovnou přepne. Až budou nadpisy na stránce, ukázky zmizí samy. */
 (function () {
   'use strict';
   var d = document;
@@ -513,7 +517,7 @@
   var FAQ_PATH = '/caste-dotazy-podlaha-simplejack-faq/';
   var FAQ_ID = 'sjFaq';
   var FAQ_LABEL = 'Časté dotazy';
-  var CACHE_KEY = 'sjFaq:t1';
+  var CACHE_KEY = 'sjFaq:t2';
   var CACHE_MS = 6 * 60 * 60 * 1000;
 
   /* Navržené rozdělení stávajících 25 otázek, než budou nadpisy přímo na FAQ stránce (pořadí sekcí i otázek jako na stránce).
@@ -549,12 +553,30 @@
       'Jak čistit podlahu',
       'Dá se podlaha při poškození opravit'
     ]],
+    // ukázky: vymyšlené otázky bez odpovědi, jen aby bylo vidět, jak bude stránka a záložka vypadat s víc materiály
+    ['Gumové podlahy', [], [
+      'Jak se pokládá gumová podlaha?',
+      'Jak gumovou podlahu čistit?',
+      'Vadí gumové podlaze olej nebo benzín?'
+    ]],
+    ['Plastové dlažby', [], [
+      'Na jaký podklad se plastová dlažba pokládá venku?',
+      'Odteče voda skrz plastovou dlažbu?',
+      'Vydrží plastová dlažba mráz a slunce?'
+    ]],
+    ['Dětská hřiště', [], [
+      'Pro jakou výšku pádu je dopadová dlažba vhodná?',
+      'Jaký podklad potřebuje dopadová plocha?',
+      'Má povrch certifikaci pro dětská hřiště?'
+    ]],
     ['Nákup a služby', [
       'Mohu si podlahu před nákupem osahat',
       'Nabízíte montáž podlahy',
       'Jak objednat'
     ]]
   ];
+  var EXAMPLE_A = '<p>Ukázková otázka. Skutečné otázky a odpovědi doplní SimpleJack.</p>';
+  var MAT_LABEL = { vinyl: 'Vinyl', guma: 'Guma', plast: 'Plast' };
 
   /* ---------- pravidla: komu sekce patří ---------- */
   var MATERIALS = [
@@ -683,7 +705,10 @@
         out[m ? m.s : gen].items.push(it);
       });
     });
-    out.forEach(function (s) { s.items.sort(function (x, y) { return x.o - y.o; }); });
+    out.forEach(function (s, i) {
+      s.items.sort(function (x, y) { return x.o - y.o; });
+      (FAQ_DRAFT[i][2] || []).forEach(function (q) { s.items.push({ q: q, a: EXAMPLE_A, ex: 1 }); });
+    });
     return out.filter(function (s) { return s.items.length; });
   }
   var loading = null;
@@ -776,6 +801,7 @@
         var det = el('details', 'sj-faq__item');
         var sum = el('summary', 'sj-faq__q', CHEVRON + '<span></span>');
         sum.lastChild.textContent = it.q;
+        if (it.ex) sum.lastChild.appendChild(el('span', 'sj-faq-example', 'Ukázka'));
         var ans = el('div', 'sj-faq__a', it.a);
         qsa('iframe', ans).forEach(function (f) { f.setAttribute('loading', 'lazy'); });
         qsa('a[href]', ans).forEach(function (a) {
@@ -1005,7 +1031,7 @@
     var first = qs('details');
     if (!first) return;
     var box = first.parentNode;
-    if (qsa(':scope > h2, :scope > h3', box).length) return;
+    if (qsa(':scope > h2, :scope > h3', box).length) { faqSwitch(box); return; }
     var all = qsa(':scope > details', box);
     var groups = FAQ_DRAFT.map(function () { return []; });
     var gen = 0;
@@ -1019,6 +1045,16 @@
     var before = d.createComment('sj-faq-sekce');
     box.insertBefore(before, all[0]);
     groups.forEach(function (g, i) {
+      (FAQ_DRAFT[i][2] || []).forEach(function (q) {
+        var det = el('details', 'sj-faq__item sj-faq__item--example');
+        var sum = el('summary', 'sj-faq__q');
+        sum.textContent = q;
+        sum.appendChild(el('span', 'sj-faq-example', 'Ukázka'));
+        det.appendChild(sum);
+        det.appendChild(el('div', 'sj-faq__a', EXAMPLE_A));
+        det.setAttribute('data-sj-o', 1000);
+        g.push(det);
+      });
       if (!g.length) return;
       g.sort(function (x, y) { return x.getAttribute('data-sj-o') - y.getAttribute('data-sj-o'); });
       var h = el('h2', 'sj-faq-section');
@@ -1027,6 +1063,66 @@
       g.forEach(function (det) { box.insertBefore(det, before); });
     });
     log('FAQ stránka: navržené sekce ' + groups.map(function (g, i) { return FAQ_DRAFT[i][0] + ' ' + g.length; }).join(', '));
+    faqSwitch(box);
+  }
+
+  /* Přepínač nad sekcemi FAQ stránky: Všechny + jedna volba za každý materiál a místo z nadpisů sekcí.
+     Vybraná volba ukáže svoje sekce a obecné (bez materiálu a místa), ostatní schová. */
+  function faqSwitch(box) {
+    var secs = [];
+    qsa(':scope > h2, :scope > h3, :scope > details', box).forEach(function (e) {
+      if (e.tagName !== 'DETAILS') { secs.push({ h: e, rule: ruleOf(e.textContent), items: [] }); return; }
+      if (secs.length) secs[secs.length - 1].items.push(e);
+    });
+    var opts = [];
+    function add(key, label) { if (!opts.some(function (o) { return o.key === key; })) opts.push({ key: key, label: label }); }
+    // místo (hřiště, terasa...) dostane volbu podle nadpisu první sekce s tím místem
+    var placeKey = {};
+    secs.forEach(function (s) {
+      s.keys = [];
+      s.rule.mats.forEach(function (m) { add(m, MAT_LABEL[m] || m); s.keys.push(m); });
+      s.rule.places.forEach(function (p) {
+        var i = PLACES.indexOf(p);
+        if (!placeKey[i]) {
+          placeKey[i] = plain(s.h.textContent).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          add(placeKey[i], norm(s.h.textContent));
+        }
+        s.keys.push(placeKey[i]);
+      });
+    });
+    if (opts.length < 2) return;
+    var wrap = el('div', 'sj-faq-switch');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Dotazy podle podlahy');
+    wrap.appendChild(el('div', 'sj-faq-switch__label', 'Zobrazit dotazy k podlaze:'));
+    var btns = [];
+    [{ key: '', label: 'Všechny' }].concat(opts).forEach(function (o) {
+      var b = el('button', 'sj-faq-switch__btn');
+      b.type = 'button';
+      b.textContent = o.label;
+      b.addEventListener('click', function () { pick(o.key, true); });
+      b.setAttribute('data-key', o.key);
+      btns.push(b);
+      wrap.appendChild(b);
+    });
+    function pick(key, user) {
+      btns.forEach(function (b) {
+        var on = b.getAttribute('data-key') === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      secs.forEach(function (s) {
+        var show = !key || s.rule.general || s.keys.indexOf(key) >= 0;
+        [s.h].concat(s.items).forEach(function (e) { e.style.display = show ? '' : 'none'; });
+      });
+      if (user) {
+        try { history.replaceState(null, '', location.pathname + location.search + (key ? '#' + key : '')); } catch (x) {}
+        track({ event: 'sj_faq_filter', sj_faq_filter: key || 'vse' });
+      }
+    }
+    box.insertBefore(wrap, secs[0].h);
+    var h = location.hash.replace('#', '');
+    pick(opts.some(function (o) { return o.key === h; }) ? h : '', false);
   }
 
   onReady(function () {
