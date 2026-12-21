@@ -2,6 +2,12 @@
 
 Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzhledu (mezery, odsazení) se sem nepíšou.
 
+## 21. 12. 2026
+
+- Časté dotazy po sekcích pro všechny zákazníky (Freelo 33265503, schválil David). Na FAQ stránce (admin, Stránky, Nejčastější dotazy) je 25 otázek rozdělených pod 5 nadpisů h2: Výběr podlahy 3, Vinylové podlahy 6, Pokládka vinylu 7, Odolnost a údržba vinylu 6, Nákup a služby 3. Texty otázek a odpovědí beze změny, jen pořadí. Původní stav je v zalohy/2026-12-21-faq-stranka.html.
+- Záložka Časté dotazy u produktu ukazuje sekce FAQ stránky podle nadpisů: s materiálem (vinyl, guma, plast) nebo místem (hřiště, venkovní, terasa, garáž, stáj...) jen u produktů z toho materiálu nebo pro to místo, sekce bez nich u každé záložky. Záložka jen u produktů z větve Podlahy, kterým sedí aspoň jedna sekce s materiálem nebo místem. Proti dosavadní verzi ji nově mají vinylové soklové lišty, nemají ji vinylové rohože z kategorie Rohože. Nová sekce pro gumu, plast nebo hřiště stačí přidat na FAQ stránku jako nadpis s otázkami, kód se nemění.
+- Na FAQ stránce je připravený přepínač podle podlahy (Všechny / Vinyl / Guma...). Ukáže se sám, až tam budou sekce aspoň pro dva materiály nebo místa. Ukázkové sekce a otázky z testu naostro nejsou, blok z test/sj-test.js je odstraněný.
+
 ## 17. 12. 2026
 
 - Testovací verze (?sjtest=1): Časté dotazy po sekcích (Freelo 33265503). Záložka u produktu ukáže jen sekce FAQ stránky, které se produktu týkají. Sekce s materiálem v nadpisu (vinyl, guma, plast) nebo místem (hřiště, venkovní, terasa, garáž, stáj...) jen u produktů z toho materiálu nebo pro to místo, sekce bez nich (Výběr podlahy, Nákup a služby) u každé záložky. Záložka jen u produktů z větve Podlahy, kterým sedí aspoň jedna sekce s materiálem nebo místem. Dokud na FAQ stránce nejsou nadpisy, bere se navržené rozdělení 25 otázek: Výběr podlahy 3, Vinylové podlahy 6, Pokládka vinylu 7, Odolnost a údržba vinylu 6, Nákup a služby 3. V testu ho ukazuje i FAQ stránka. Kód na konci test/sj-test.js, pro zákazníky beze změny.
