@@ -551,11 +551,14 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // Detail produktu: záložka Časté dotazy a kratší názvy záložek
-// Pro všechny od 28. 10. 2026 (předtím testovací verze). Styly jsou v css/simplejack.css pod html.sj-tabs.
-// - záložka Časté dotazy (25) hned za Popisem, jen u vinylu: otázky a odpovědi ze stránky Nejčastější dotazy
+// Pro všechny od 28. 10. 2026 (předtím testovací verze), po sekcích od 21. 12. 2026 (Freelo 33265503).
+// Styly jsou v css/simplejack.css pod html.sj-tabs.
+// - záložka Časté dotazy hned za Popisem: otázky a odpovědi ze stránky Nejčastější dotazy
 //   (/caste-dotazy-podlaha-simplejack-faq/, rozbalovací <details>), spravují se jen tam,
+// - FAQ stránka je nadpisy h2 rozdělená na sekce, záložka ukáže jen sekce, které se produktu týkají (pravidla níže),
 // - rozvržení jako Popis (2/3 dotazy, 1/3 panel s kontaktem), na mobilu položka v akordeonu,
-// - kratší názvy záložek Soubory a SimpleJack (Shoptet je v administraci měnit nedovolí) a přepočet řádku záložek.
+// - kratší názvy záložek Soubory a SimpleJack (Shoptet je v administraci měnit nedovolí) a přepočet řádku záložek,
+// - na FAQ stránce přepínač podle podlahy nad sekcemi, jakmile tam budou sekce aspoň pro dva materiály nebo místa.
 (function () {
   'use strict';
   var d = document;
@@ -566,85 +569,177 @@ document.addEventListener('DOMContentLoaded', function () {
   function onReady(fn) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', fn); else fn(); }
   function log() { try { console.info.apply(console, ['[sj-tabs]'].concat([].slice.call(arguments))); } catch (x) {} }
   function track(data) { try { (window.dataLayer = window.dataLayer || []).push(data); } catch (x) {} }
+  function norm(s) { return String(s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); }
+  // malými písmeny a bez diakritiky, pro porovnávání textů
+  function plain(s) { return norm(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
-  /* ---------- Časté dotazy jako záložka na detailu produktu ----------
-     Otázky se berou ze stránky Nejčastější dotazy (rozbalovací <details>), takže se spravují jen tam.
-     Stránka s dotazy se stáhne jednou za návštěvu, až je produkt načtený a prohlížeč nic nedělá (kvůli počtu
-     v názvu záložky), nebo dřív při najetí na záložku či kliknutí. Pak zůstane uložená v sessionStorage.
-     Zatím jen u vinylových podlah, dotazy jsou psané pro vinyl. */
-  var FAQ_URL = '/caste-dotazy-podlaha-simplejack-faq/';
+  var FAQ_PATH = '/caste-dotazy-podlaha-simplejack-faq/';
   var FAQ_ID = 'sjFaq';
   var FAQ_LABEL = 'Časté dotazy';
-  var CACHE_KEY = 'sjFaq:v2'; // při změně zpracování dotazů zvýšit, ať se nepoužijí stará uložená data
+  var CACHE_KEY = 'sjFaq:v3'; // při změně zpracování dotazů zvýšit, ať se nepoužijí stará uložená data
   var CACHE_MS = 6 * 60 * 60 * 1000;
   var CHEVRON = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 2l4 4-4 4"/></svg>';
   var MAIL_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>';
   var PHONE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
 
-  function isVinyl() {
-    var txt = '';
+
+  /* ---------- Sekce FAQ stránky: komu která patří ----------
+     Nadpis h2 (nebo h3) na FAQ stránce začíná sekci, patří do ní dotazy pod ním až k dalšímu nadpisu. Podle nadpisu:
+     - materiál (vinyl / PVC, guma / pryž, plast / WPC) = jen produkty z toho materiálu,
+     - místo (hřiště, venkovní, terasa, garáž, dílna, autoservis, posilovna, stáj, bazén, sklad...) = jen produkty pro to
+       místo (parametr Umístění, název, kategorie); materiál i místo v jednom nadpisu = musí platit obojí,
+     - bez materiálu a místa (Výběr podlahy, Nákup a služby) = obecná sekce, přidá se ke každé záložce.
+     Záložka se ukáže, jen když produktu sedí aspoň jedna sekce s materiálem nebo místem. Obecné dotazy jsou o podlahách,
+     samy o sobě se proto neukazují (rohože, podložky, příslušenství). */
+  var MATERIALS = [
+    { key: 'vinyl', title: /vinyl|pvc/ },
+    { key: 'guma', title: /gum|pryz/ },
+    { key: 'plast', title: /plast|wpc/ }
+  ];
+  var MAT_LABEL = { vinyl: 'Vinyl', guma: 'Guma', plast: 'Plast' };
+  // materiál produktu z textu; vinyl má přednost (PVC je taky plast)
+  function materialsOf(t) {
+    if (/vinyl|pvc/.test(t)) return ['vinyl'];
+    var out = [];
+    if (/gum|pryz|epdm|sbr/.test(t)) out.push('guma');
+    if (/plast|polypropyl|polyethyl|\(pp\)|\(pe\)|wpc/.test(t)) out.push('plast');
+    return out;
+  }
+  // místo použití: slovo v nadpisu sekce -> co hledat v parametru Umístění, názvu a kategorii produktu
+  var PLACES = [
+    { title: /hrist|sportovist/, product: /hrist|sportovist|na sport/ },
+    { title: /venk|exterier/, product: /venk|exterier|teras|balkon|hrist|sportovist|bazen|zahrad|prijezd/ },
+    { title: /teras|balkon/, product: /teras|balkon/ },
+    { title: /garaz/, product: /garaz/ },
+    { title: /diln/, product: /diln/ },
+    { title: /autoservis/, product: /autoservis/ },
+    { title: /posil|fitness/, product: /posil|fitness/ },
+    { title: /staj/, product: /staj/ },
+    { title: /bazen/, product: /bazen/ },
+    { title: /sklad/, product: /sklad/ },
+    { title: /sklep/, product: /sklep/ },
+    { title: /prumysl/, product: /prumysl/ },
+    { title: /prodejn/, product: /prodejn/ },
+    { title: /kancelar/, product: /kancelar/ }
+  ];
+  function ruleOf(title) {
+    var t = plain(title);
+    var mats = MATERIALS.filter(function (m) { return m.title.test(t); }).map(function (m) { return m.key; });
+    var places = PLACES.filter(function (p) { return p.title.test(t); });
+    return { general: !mats.length && !places.length, mats: mats, places: places };
+  }
+  function fits(rule, p) {
+    if (rule.general) return true;
+    if (rule.mats.length && !rule.mats.some(function (m) { return p.materials.indexOf(m) >= 0; })) return false;
+    if (rule.places.length && !rule.places.some(function (x) { return x.product.test(p.place); })) return false;
+    return true;
+  }
+  // produkt: materiál z názvu, drobečkové navigace a kategorie, když tam není, z parametru Materiál; místo z parametru
+  // Umístění a stejných textů. Podlaha = hlavní kategorie ve větvi Podlahy (ne Rohože, Podložky a koberce, Střecha)
+  // a ne podložka pod motorku.
+  var product = null;
+  function productFacts() {
     var h1 = qs('h1') || qs('.p-detail-inner-header-mobile .h1');
-    if (h1) txt += h1.textContent;
-    qsa('.breadcrumbs a, .breadcrumbs [itemprop="name"]').forEach(function (e) { txt += ' ' + e.textContent; });
+    var name = h1 ? h1.textContent : '';
+    var crumbs = qsa('.breadcrumbs [itemprop="name"]').map(function (e) { return norm(e.textContent); });
+    var cat = '';
     try {
-      var p = window.getShoptetDataLayer ? window.getShoptetDataLayer('product') : null;
-      if (p) txt += ' ' + (p.currentCategory || '') + ' ' + (p.name || '');
+      var dl = window.getShoptetDataLayer ? window.getShoptetDataLayer('product') : null;
+      if (dl) { cat = dl.currentCategory || ''; name = name || dl.name || ''; }
     } catch (x) {}
-    return /vinyl|pvc/i.test(txt);
+    var params = {};
+    qsa('table.detail-parameters tr').forEach(function (tr) {
+      var th = qs('th', tr), td = qs('td', tr);
+      if (!th || !td) return;
+      var k = plain(th.textContent).replace(/:$/, '');
+      params[k] = (params[k] ? params[k] + ' ' : '') + plain(td.textContent);
+    });
+    var text = plain(name + ' ' + crumbs.join(' ') + ' ' + cat);
+    var materials = materialsOf(text);
+    if (!materials.length) materials = materialsOf(params['material'] || '');
+    var floor = (!crumbs.length || plain(crumbs[1] || '') === 'podlahy') && !/motocykl|motork/.test(plain(name));
+    return { floor: floor, materials: materials, place: (params['umisteni'] || '') + ' ' + text };
   }
 
-  /* data */
+  /* ---------- data z FAQ stránky ----------
+     Stránka s dotazy se stáhne jednou za návštěvu, až je produkt načtený a prohlížeč nic nedělá, nebo dřív při najetí
+     na záložku či kliknutí. Pak zůstane uložená v sessionStorage. */
   var loading = null;
   function fromCache() {
     try {
       var c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (c && c.items && c.items.length && Date.now() - c.t < CACHE_MS) return c.items;
+      if (c && c.sections && c.sections.length && Date.now() - c.t < CACHE_MS) return c.sections;
     } catch (x) {}
     return null;
   }
-  function toCache(items) { try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), items: items })); } catch (x) {} }
+  function toCache(sections) { try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), sections: sections })); } catch (x) {} }
   // text přímo v prvku (mimo vnořené prvky)
   function ownText(e) {
-    return Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.replace(/\u00a0/g, ' ').trim(); });
+    return Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && norm(n.textContent); });
   }
+  function answer(det) {
+    var body = det.cloneNode(true);
+    body.removeChild(qs('summary', body));
+    qsa('script, style', body).forEach(function (s) { s.parentNode.removeChild(s); });
+    // odpověď je na FAQ stránce zabalená v jednom <div> (s vlastním odsazením), obal vynecháme
+    while (body.children.length === 1 && body.firstElementChild.tagName === 'DIV' && !ownText(body)) body = body.firstElementChild;
+    // prázdné odstavce na konci (jen mezery nebo &nbsp;) by dělaly zbytečnou mezeru
+    var last = body.lastElementChild;
+    while (last && /^(P|DIV|BR)$/.test(last.tagName) && !norm(last.textContent) && !last.querySelector('img, iframe, video')) {
+      body.removeChild(last);
+      last = body.lastElementChild;
+    }
+    return body.innerHTML.trim();
+  }
+  // sekce [{ title, items: [{ q, a }] }] v pořadí stránky; dotazy před prvním nadpisem jsou obecná sekce bez názvu.
+  // Stránka bez nadpisů (stav do 21. 12. 2026): dotazy jsou psané pro vinyl, jsou jedna sekce jen pro vinyl.
   function parse(html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
-    return qsa('details', doc).map(function (det) {
-      var sum = qs('summary', det);
-      if (!sum) return null;
-      var q = sum.textContent.replace(/\s+/g, ' ').trim();
-      var body = det.cloneNode(true);
-      body.removeChild(qs('summary', body));
-      qsa('script, style', body).forEach(function (s) { s.parentNode.removeChild(s); });
-      // odpověď je na FAQ stránce zabalená v jednom <div> (s vlastním odsazením), obal vynecháme
-      while (body.children.length === 1 && body.firstElementChild.tagName === 'DIV' && !ownText(body)) {
-        body = body.firstElementChild;
+    var first = qs('details', doc);
+    if (!first) return [];
+    var sections = [], cur = null;
+    qsa('h2, h3, details', first.parentNode).forEach(function (e) {
+      if (e.parentNode.closest('details')) return;
+      if (e.tagName !== 'DETAILS') {
+        cur = { title: norm(e.textContent), items: [] };
+        sections.push(cur);
+        return;
       }
-      // prázdné odstavce na konci (jen mezery nebo &nbsp;) by dělaly zbytečnou mezeru
-      var last = body.lastElementChild;
-      while (last && /^(P|DIV|BR)$/.test(last.tagName) && !last.textContent.replace(/\u00a0/g, ' ').trim() && !last.querySelector('img, iframe, video')) {
-        body.removeChild(last);
-        last = body.lastElementChild;
-      }
-      return { q: q, a: body.innerHTML.trim() };
-    }).filter(function (it) { return it && it.q && it.a; });
+      var sum = qs('summary', e);
+      if (!sum) return;
+      var it = { q: norm(sum.textContent), a: answer(e) };
+      if (!it.q || !it.a) return;
+      if (!cur) { cur = { title: '', items: [] }; sections.push(cur); }
+      cur.items.push(it);
+    });
+    sections = sections.filter(function (s) { return s.items.length; });
+    if (sections.length && !sections.some(function (s) { return s.title; })) {
+      return [{ title: 'Vinyl', items: [].concat.apply([], sections.map(function (s) { return s.items; })) }];
+    }
+    return sections;
   }
   function load() {
     if (loading) return loading;
     var cached = fromCache();
     if (cached) { loading = Promise.resolve(cached); return loading; }
-    loading = fetch(FAQ_URL, { credentials: 'same-origin' })
+    loading = fetch(FAQ_PATH, { credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (html) {
-        var items = parse(html);
-        if (!items.length) throw new Error('na stránce nejsou žádné dotazy');
-        toCache(items);
-        return items;
+        var sections = parse(html);
+        if (!sections.length) throw new Error('na stránce nejsou žádné dotazy');
+        toCache(sections);
+        return sections;
       });
     loading.catch(function (e) { loading = null; log('dotazy se nenačetly', e); });
     return loading;
   }
   function prefetch() { load().catch(function () {}); }
+  // sekce pro tenhle produkt; prázdné pole, když mu nesedí žádná sekce s materiálem nebo místem
+  function forProduct(sections) {
+    var picked = sections.filter(function (s) { return fits(ruleOf(s.title), product); });
+    return picked.some(function (s) { return !ruleOf(s.title).general; }) ? picked : [];
+  }
+  function count(sections) { return sections.reduce(function (n, s) { return n + s.items.length; }, 0); }
 
   /* vykreslení obsahu záložky */
   // telefon a e-mail bereme z odkazů na stránce (patička), ať platí to, co má e-shop nastavené
@@ -689,22 +784,31 @@ document.addEventListener('DOMContentLoaded', function () {
     aside.appendChild(box);
     return aside;
   }
-  function render(pane, items) {
+  // víc sekcí: nad každou nadpis sekce z FAQ stránky
+  function render(pane, sections) {
     var wrap = el('div', 'sj-faq');
     var list = el('div', 'sj-faq__list');
-    items.forEach(function (it) {
-      var det = el('details', 'sj-faq__item');
-      var sum = el('summary', 'sj-faq__q', CHEVRON + '<span></span>');
-      sum.lastChild.textContent = it.q;
-      var ans = el('div', 'sj-faq__a', it.a);
-      qsa('iframe', ans).forEach(function (f) { f.setAttribute('loading', 'lazy'); });
-      qsa('a[href]', ans).forEach(function (a) {
-        if (/^https?:/i.test(a.getAttribute('href')) && a.hostname !== location.hostname) { a.target = '_blank'; a.rel = 'noopener'; }
+    var titled = sections.length > 1;
+    sections.forEach(function (s) {
+      if (titled && s.title) {
+        var h = el('h3', 'sj-faq__group');
+        h.textContent = s.title;
+        list.appendChild(h);
+      }
+      s.items.forEach(function (it) {
+        var det = el('details', 'sj-faq__item');
+        var sum = el('summary', 'sj-faq__q', CHEVRON + '<span></span>');
+        sum.lastChild.textContent = it.q;
+        var ans = el('div', 'sj-faq__a', it.a);
+        qsa('iframe', ans).forEach(function (f) { f.setAttribute('loading', 'lazy'); });
+        qsa('a[href]', ans).forEach(function (a) {
+          if (/^https?:/i.test(a.getAttribute('href')) && a.hostname !== location.hostname) { a.target = '_blank'; a.rel = 'noopener'; }
+        });
+        det.appendChild(sum);
+        det.appendChild(ans);
+        det.addEventListener('toggle', function () { if (det.open) track({ event: 'sj_faq_question', sj_faq_question: it.q, sj_faq_section: s.title }); });
+        list.appendChild(det);
       });
-      det.appendChild(sum);
-      det.appendChild(ans);
-      det.addEventListener('toggle', function () { if (det.open) track({ event: 'sj_faq_question', sj_faq_question: it.q }); });
-      list.appendChild(det);
     });
     wrap.appendChild(list);
     wrap.appendChild(help());
@@ -712,15 +816,18 @@ document.addEventListener('DOMContentLoaded', function () {
     pane.appendChild(wrap);
   }
   function fill(pane) {
-    if (pane.getAttribute('data-sj-state') === 'done' || pane.getAttribute('data-sj-state') === 'loading') return;
+    var st = pane.getAttribute('data-sj-state');
+    if (st === 'done' || st === 'loading') return;
     pane.setAttribute('data-sj-state', 'loading');
     pane.innerHTML = '<div class="sj-faq"><p class="sj-faq__state">Načítám časté dotazy…</p></div>';
     track({ event: 'sj_faq_open' });
-    load().then(function (items) {
-      render(pane, items);
+    load().then(function (sections) {
+      var mine = forProduct(sections);
+      if (!mine.length) throw new Error('produktu nesedí žádná sekce');
+      render(pane, mine);
       pane.setAttribute('data-sj-state', 'done');
-    }, function () {
-      pane.innerHTML = '<div class="sj-faq"><p class="sj-faq__state">Dotazy se teď nepodařilo načíst. Najdete je na stránce <a href="' + FAQ_URL + '">Nejčastější dotazy</a>.</p></div>';
+    }).catch(function () {
+      pane.innerHTML = '<div class="sj-faq"><p class="sj-faq__state">Dotazy se teď nepodařilo načíst. Najdete je na stránce <a href="' + FAQ_PATH + '">Nejčastější dotazy</a>.</p></div>';
       pane.removeAttribute('data-sj-state');
     });
   }
@@ -839,6 +946,18 @@ document.addEventListener('DOMContentLoaded', function () {
         if (window.jQuery && window.jQuery.fn && window.jQuery.fn.tab) window.jQuery(a).tab('show');
         else a.click();
         fill(pane);
+      },
+      // produktu po načtení dotazů nesedí žádná sekce: záložku zase odebrat (a byla-li otevřená, vrátit Popis)
+      remove: function () {
+        var open = pane.classList.contains('active');
+        if (li.parentNode) li.parentNode.removeChild(li);
+        if (pane.parentNode) pane.parentNode.removeChild(pane);
+        var desc = qs('#p-detail-tabs a[href="#description"]');
+        if (open && desc) {
+          if (window.jQuery && window.jQuery.fn && window.jQuery.fn.tab) window.jQuery(desc).tab('show');
+          else desc.click();
+        }
+        fixTabWidths();
       }
     };
   }
@@ -884,30 +1003,27 @@ document.addEventListener('DOMContentLoaded', function () {
         if (open) fill(pane);
       }, 0);
     });
-    return { pane: pane, anchor: item, link: a, open: function () { set(true); } };
+    return {
+      pane: pane,
+      anchor: item,
+      link: a,
+      open: function () { set(true); },
+      remove: function () { if (item.parentNode) item.parentNode.removeChild(item); }
+    };
   }
 
-  function faq() {
-    if (!d.body.classList.contains('type-detail') || d.getElementById(FAQ_ID)) return;
-    if (!isVinyl()) { log('časté dotazy: produkt není vinyl, záložku nepřidávám'); return; }
-    var ctl = addTab() || addAccordion();
+  /* záložka: u vinylu hned (dotazy pro vinyl na FAQ stránce jsou), u ostatních až podle sekcí z FAQ stránky */
+  var ctl = null;
+  function pageTop() { return window.pageYOffset || d.documentElement.scrollTop || 0; }
+  function scrollToFaq(behavior) {
+    if (!ctl) return;
+    var top = ctl.anchor.getBoundingClientRect().top + pageTop() - 100;
+    try { window.scrollTo({ top: top, behavior: behavior }); } catch (x) { window.scrollTo(0, top); }
+  }
+  function build() {
+    if (ctl) return;
+    ctl = addTab() || addAccordion();
     if (!ctl) { log('časté dotazy: na stránce nejsou záložky ani akordeon'); return; }
-    function pageTop() { return window.pageYOffset || d.documentElement.scrollTop || 0; }
-    function scrollToFaq(behavior) {
-      var top = ctl.anchor.getBoundingClientRect().top + pageTop() - 100;
-      try { window.scrollTo({ top: top, behavior: behavior }); } catch (x) { window.scrollTo(0, top); }
-    }
-    function openAndScroll() {
-      ctl.open();
-      scrollToFaq('smooth');
-    }
-    // odkaz na stránku s dotazy v popisu produktu otevře záložku, místo aby vedl pryč z produktu
-    d.addEventListener('click', function (e) {
-      var link = e.target && e.target.closest ? e.target.closest('a[href*="caste-dotazy-podlaha-simplejack-faq"]') : null;
-      if (!link || !link.closest('#description')) return;
-      e.preventDefault();
-      openAndScroll();
-    });
     // adresa produktu s #faq: záložka se otevře hned, posun až po načtení stránky (dřív se na webu neudrží)
     // a jen když zákazník mezitím sám neposunul stránku
     if (/^#(faq|caste-dotazy|sjfaq)$/i.test(location.hash)) {
@@ -916,16 +1032,39 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(function () { if (pageTop() < 100) scrollToFaq('instant'); }, 200);
       });
     }
-    // počet dotazů v názvu záložky: z uložených dat hned, jinak až je stránka načtená a prohlížeč nic nedělá
-    function setCount(n) {
-      if (!n) return;
-      ctl.link.textContent = FAQ_LABEL + ' (' + n + ')';
-      if (ctl.relayout) ctl.relayout();
-    }
-    var cached = fromCache();
-    if (cached) setCount(cached.length);
-    else whenIdle(function () { load().then(function (items) { setCount(items.length); }, function () {}); });
     log('časté dotazy: záložka přidaná');
+  }
+  // po načtení dotazů: počet v názvu záložky, nebo záložku nepřidat (odebrat), když produktu nesedí žádná sekce
+  function decide(sections) {
+    var mine = forProduct(sections);
+    if (!mine.length) {
+      if (ctl) { ctl.remove(); ctl = null; }
+      log('časté dotazy: produktu nesedí žádná sekce, záložka není; materiál: ' + (product.materials.join(', ') || 'neznámý'));
+      return;
+    }
+    build();
+    if (!ctl) return;
+    ctl.link.textContent = FAQ_LABEL + ' (' + count(mine) + ')';
+    // po doplnění počtu je záložka širší, Shoptet musí znovu spočítat, co se vejde
+    if (ctl.relayout) ctl.relayout();
+    log('časté dotazy: ' + mine.map(function (s) { return (s.title || 'bez nadpisu') + ' ' + s.items.length; }).join(', '));
+  }
+  function faq() {
+    if (!d.body.classList.contains('type-detail') || d.getElementById(FAQ_ID)) return;
+    product = productFacts();
+    // odkaz na stránku s dotazy v popisu produktu otevře záložku, místo aby vedl pryč z produktu; bez záložky vede normálně
+    d.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a[href*="caste-dotazy-podlaha-simplejack-faq"]') : null;
+      if (!link || !link.closest('#description') || !ctl) return;
+      e.preventDefault();
+      ctl.open();
+      scrollToFaq('smooth');
+    });
+    if (!product.floor) { log('časté dotazy: produkt není z větve Podlahy, záložku nepřidávám'); return; }
+    var cached = fromCache();
+    if (cached) { decide(cached); return; }
+    if (product.materials.indexOf('vinyl') >= 0) build();
+    whenIdle(function () { load().then(decide, function () {}); });
   }
   function whenLoaded(fn) { if (d.readyState === 'complete') fn(); else window.addEventListener('load', fn); }
   function whenIdle(fn) {
@@ -935,6 +1074,74 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  /* ---------- FAQ stránka: přepínač podle podlahy ----------
+     Nad sekcemi Všechny + jedna volba za každý materiál a místo z nadpisů sekcí. Vybraná volba ukáže svoje sekce
+     a obecné (bez materiálu a místa), ostatní schová. Adresa s #vinyl, #guma, #plast nebo místem (#detska-hriste)
+     ho rovnou přepne. S jediným materiálem (do doplnění gumy, plastu...) se přepínač neukáže. */
+  function faqSwitch() {
+    var first = qs('details');
+    if (!first) return;
+    var box = first.parentNode;
+    var secs = [];
+    qsa(':scope > h2, :scope > h3, :scope > details', box).forEach(function (e) {
+      if (e.tagName !== 'DETAILS') { secs.push({ h: e, rule: ruleOf(e.textContent), items: [] }); return; }
+      if (secs.length) secs[secs.length - 1].items.push(e);
+    });
+    var opts = [];
+    function add(key, label) { if (!opts.some(function (o) { return o.key === key; })) opts.push({ key: key, label: label }); }
+    // místo (hřiště, terasa...) dostane volbu podle nadpisu první sekce s tím místem
+    var placeKey = {};
+    secs.forEach(function (s) {
+      s.keys = [];
+      s.rule.mats.forEach(function (m) { add(m, MAT_LABEL[m] || m); s.keys.push(m); });
+      s.rule.places.forEach(function (p) {
+        var i = PLACES.indexOf(p);
+        if (!placeKey[i]) {
+          placeKey[i] = plain(s.h.textContent).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          add(placeKey[i], norm(s.h.textContent));
+        }
+        s.keys.push(placeKey[i]);
+      });
+    });
+    if (opts.length < 2) return;
+    var wrap = el('div', 'sj-faq-switch');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Dotazy podle podlahy');
+    wrap.appendChild(el('div', 'sj-faq-switch__label', 'Zobrazit dotazy k podlaze:'));
+    var btns = [];
+    [{ key: '', label: 'Všechny' }].concat(opts).forEach(function (o) {
+      var b = el('button', 'sj-faq-switch__btn');
+      b.type = 'button';
+      b.textContent = o.label;
+      b.setAttribute('data-key', o.key);
+      b.addEventListener('click', function () { pick(o.key, true); });
+      btns.push(b);
+      wrap.appendChild(b);
+    });
+    function pick(key, user) {
+      btns.forEach(function (b) {
+        var on = b.getAttribute('data-key') === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      secs.forEach(function (s) {
+        var show = !key || s.rule.general || s.keys.indexOf(key) >= 0;
+        [s.h].concat(s.items).forEach(function (e) { e.style.display = show ? '' : 'none'; });
+      });
+      if (user) {
+        try { history.replaceState(null, '', location.pathname + location.search + (key ? '#' + key : '')); } catch (x) {}
+        track({ event: 'sj_faq_filter', sj_faq_filter: key || 'vse' });
+      }
+    }
+    box.insertBefore(wrap, secs[0].h);
+    var h = location.hash.replace('#', '');
+    pick(opts.some(function (o) { return o.key === h; }) ? h : '', false);
+  }
+
+  if (location.pathname.replace(/\/?$/, '/') === FAQ_PATH) {
+    onReady(function () { try { faqSwitch(); } catch (e) { log('FAQ stránka: chyba', e); } });
+    return;
+  }
   if (!d.body || !d.body.classList.contains('type-detail')) return;
   // styly jsou v css/simplejack.css; když prohlížeč má z mezipaměti starší verzi bez nich, nic neměnit
   if (!getComputedStyle(root).getPropertyValue('--sj-faq-css').trim()) { log('chybí styly v simplejack.css, nic neměním'); return; }
