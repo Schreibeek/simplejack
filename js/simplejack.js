@@ -550,6 +550,22 @@ document.addEventListener('DOMContentLoaded', function () {
   if (d.getElementById('product-detail-form')) start(); else onReady(start);
 })();
 
+// Detail produktu: kratší text u Vzorku podlahy ZDARMA, ať se na počítači vejde na jeden řádek (od 22. 12. 2026).
+// Blok vkládá skript v HTML kódu Shoptetu (zápatí, insertSampleBox). Až se text změní tam, tohle se může smazat.
+// Styly jsou v css/simplejack.css (VZOREK ZDARMA).
+(function () {
+  var TEXT = 'Nemůžete se rozhodnout? Objednejte si ukázkový díl.';
+  var cart = document.querySelector('#product-detail-form .p-to-cart-block');
+  if (!cart || !window.MutationObserver) return;
+  function fix() {
+    var s = cart.parentNode.querySelector('.sj-sample-box__copy span');
+    if (s && s.textContent !== TEXT) s.textContent = TEXT;
+  }
+  fix();
+  // blok se vloží až po načtení stránky, text se vymění hned při vložení, takže starý není vidět
+  new MutationObserver(fix).observe(cart.parentNode, { childList: true });
+})();
+
 // Detail produktu: záložka Časté dotazy a kratší názvy záložek
 // Pro všechny od 28. 10. 2026 (předtím testovací verze), po sekcích od 21. 12. 2026 (Freelo 33265503).
 // Styly jsou v css/simplejack.css pod html.sj-tabs.

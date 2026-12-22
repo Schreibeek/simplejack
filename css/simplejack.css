@@ -17,6 +17,11 @@
 
 /* PRODUKT */
 .p-to-cart-block,.quantity-discounts,.info-banner {background:var(--sj-bg);}
+/* VZOREK ZDARMA: text na jeden řádek i na notebooku, do 1440 px je pravý sloupec užší (text zkracuje js/simplejack.js) */
+@media (min-width: 992px) and (max-width: 1440px) {
+.sj-sample-box {gap: 12px;}
+.sj-sample-box__copy span {font-size: 14px;}
+.sj-sample-box .sj-sample-box__btn {padding-left: 14px !important;padding-right: 14px !important;}}
 /* Oba sloupce detailu končí 40 px nad benefity, i když je delší pravý (jinak je na nich vzorek zdarma nalepený) */
 @media (min-width: 992px) {.wide .p-detail-inner .p-image-wrapper,.wide .p-detail-inner .p-data-wrapper {margin-bottom: 40px;}}
 .p-detail-inner .social-buttons-wrapper {display:none;}
