@@ -13,9 +13,9 @@ html.sj-test .sj-test-badge a:hover { color: #fff; text-decoration: none; }
    Rovnou zobrazený seznam: hlavička, řádky v bílém rámečku (fotka 40 px, název, cena, množství, Přidat), po přidání
    zelená fajfka v tlačítku místo textu. Selektory přes #product-detail-form, ať přebijí styly Shoptetu ve formuláři produktu. */
 html.sj-test #product-detail-form .sj-acc { box-sizing: border-box; margin: 16px 0 0; padding: 8px 10px 10px; background: var(--sj-bg, #f6f8f9); container-type: inline-size; }
-html.sj-test #product-detail-form .sj-acc__head { margin: 0 0 8px; font-size: 15px; line-height: 22px; color: var(--colors-foregrounds-content-secondary, #4d4d4d); }
+html.sj-test #product-detail-form .sj-acc__head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 15px; line-height: 22px; color: var(--colors-foregrounds-content-secondary, #4d4d4d); }
 html.sj-test #product-detail-form .sj-acc__head strong { font-size: 16px; font-weight: 700; color: var(--sj-brand, #0b5668); }
-html.sj-test #product-detail-form .sj-acc__head b { font-weight: 700; color: var(--colors-foregrounds-content-primary, #1f1f1f); }
+html.sj-test #product-detail-form .sj-acc__head .sj-calc__infowrap[hidden] { display: none; }
 html.sj-test #product-detail-form .sj-acc__warn { margin: 0 0 8px; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--sj-accent-ink, #b64702); }
 html.sj-test #product-detail-form .sj-acc__warn[hidden] { display: none !important; }
 html.sj-test #product-detail-form .sj-acc__list { margin: 0; padding: 0; list-style: none; background: var(--colors-surface-primary, #fff); border: 1px solid var(--colors-foregrounds-borders-secondary, #dadada); }

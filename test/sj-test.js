@@ -238,18 +238,27 @@
     box.appendChild(list);
     cartBlock.parentNode.insertBefore(box, cartBlock.nextSibling);
 
+    // nadpis zůstává, informace o barvě je v tooltipu (i), stejném jako u kalkulátoru plochy (styly sj-calc__info a sj-calc__tip v css/simplejack.css);
+    // staví se jednou a pak se mění jen text, ať se otevřený tooltip při načtení karet dílů nezavře
+    head.innerHTML = '<strong>Nepovinné doplňky k podlaze</strong><span class="sj-calc__infowrap" hidden><button type="button" class="sj-calc__info" aria-label="Nápověda k doplňkům" aria-describedby="sj-tip-acc">i</button><span class="sj-calc__tip" role="tooltip" id="sj-tip-acc"></span></span>';
+    var info = qs('.sj-calc__infowrap', head);
+    var tip = qs('.sj-calc__tip', head);
+    qs('.sj-calc__info', head).addEventListener('click', function (e) {
+      e.preventDefault();
+      var vis = !tip.classList.contains('is-visible');
+      qsa('.sj-calc__tip.is-visible').forEach(function (t) { t.classList.remove('is-visible'); });
+      tip.classList.toggle('is-visible', vis);
+    });
+    d.addEventListener('click', function (e) { if (!info.contains(e.target)) tip.classList.remove('is-visible'); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') tip.classList.remove('is-visible'); });
+
     function renderHead() {
       var color = hasVariants ? tileColor() : null;
       var states = items.map(state).filter(Boolean);
       var shown = states.filter(function (st) { return st.ok; });
-      head.innerHTML = '<strong>Nepovinné doplňky k podlaze</strong>';
-      if (hasVariants && !color) head.appendChild(d.createTextNode(' ve stejné barvě, jakou vyberete u podlahy'));
-      else if (hasVariants && (!states.length || shown.length)) {
-        head.appendChild(d.createTextNode(' ve stejné barvě: '));
-        var b = el('b');
-        b.textContent = color;
-        head.appendChild(b);
-      }
+      // podlaha bez výběru barvy nebo žádný díl v její barvě: bez tooltipu
+      info.hidden = !hasVariants || !!(color && states.length && !shown.length);
+      tip.textContent = color ? 'Doplňky jsou ve stejné barvě jako podlaha: ' + color + '.' : 'Doplňky budou ve stejné barvě, jakou vyberete u podlahy.';
     }
     function row(it) {
       var s = view(it);

@@ -4,6 +4,7 @@ Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzh
 
 ## 22. 12. 2026
 
+- Testovací verze (?sjtest=1): panel Nepovinné doplňky k podlaze má kratší nadpis (Freelo 33265706). Text o stejné barvě jako u podlahy se přesunul do tooltipu (i), stejného jako u kalkulátoru plochy.
 - Stavebnice popisů 0.3 (Freelo 31627114): nový blok Technický popis (třída sjx-specs), tabulka údajů z technického listu před častými dotazy. Je v blocích, v kostře, v tabulce podle typu produktu i v pravidlech pro AI. Předlohou byly tabulky u Dynasty KG20 a Ganima Skin, vzhled je podle šablony sjx.
 - Testovací verze (?sjtest=1): styl tabulky sjx-specs v test/sj-test.css. Bez něj je to obyčejná tabulka bez linek, takže pro zákazníky ho pustit spolu s faceliftem popisů. Na webu blok zatím žádný produkt nemá.
 
