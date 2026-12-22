@@ -5,8 +5,8 @@ import html, os, shutil, urllib.parse
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(REPO, 'popisy', '_artifact')  # náhled pro Claude artifact, do repozitáře nepatří
 SHOTS = os.path.join(REPO, 'popisy', 'ukazka')
-DATUM = '9. 12. 2026'
-VERZE = '0.2'
+DATUM = '22. 12. 2026'
+VERZE = '0.3'
 RAW = 'https://raw.githubusercontent.com/Schreibeek/simplejack/main/popisy/pravidla.md'
 PAGE = 'https://schreibeek.github.io/simplejack/popisy/'
 TRITON = 'https://www.simplejack.cz/vinylova-prumyslova-dlazdice-simplejack-triton-positron/?sjtest=1'
@@ -122,6 +122,34 @@ BLOCKS = [
   </div>
   <p><strong>Barvy</strong> lze libovolně kombinovat a vytvořit originální vzor nebo lem. Zakázkový potisk vyrobíme na přání.</p>
 </section>'''),
+ dict(id='technicky', name='Technický popis', cls='sjx-specs',
+  what='Přesná data pro toho, kdo porovnává nebo projektuje: složení, rozměry, zatížení, normy. Tabulka o dvou sloupcích před častými dotazy.',
+  rules=['Jen s daty z technického listu výrobce nebo od Láďi. Aspoň 6 řádků, jinak blok vynechte, na pár údajů stačí Doplňkové parametry ze Shoptetu.',
+         'Jeden řádek je jeden údaj. Vlevo název do 4 slov, vpravo hodnota s jednotkou, norma za ní v &lt;small&gt;.',
+         'Pořadí řádků: materiál a složení, rozměry, hmotnost, zatížení a odolnost, protiskluz a oheň, pokládka a podklad, certifikace. Řádek bez údaje vynechte.',
+         'Hodnoty musí sedět s Doplňkovými parametry u stejného produktu. Když se liší, zeptejte se Láďi, která platí, a opravte i druhé místo.',
+         'Technický list výrobce mívá vedle sebe víc řad. Berte jen sloupec, který sedí tloušťkou i rozměrem.',
+         'Vinyl ECO: technický list Fortelock negarantuje u recyklátu hmotnost, oblast užití, rozměrovou stálost, protiskluz, pevnost v tlaku ani elektrostatické vlastnosti. Tyto řádky jen s hodnotou od Láďi.',
+         'Co třída nebo norma znamená, vysvětlete v častých dotazech (Co znamená Bfl-s1?). Cena, dostupnost a záruka do tabulky nepatří.'],
+  code='''<section>
+  <h3 class="sjx-h3">Technické parametry</h3>
+  <table class="sjx-specs">
+    <tbody>
+      <tr><th>Materiál</th><td>Homogenní PVC</td></tr>
+      <tr><th>Rozměr dlaždice</th><td>51 × 51 cm</td></tr>
+      <tr><th>Čistá pochozí plocha</th><td>49,65 × 49,65 cm</td></tr>
+      <tr><th>Tloušťka</th><td>7 mm</td></tr>
+      <tr><th>Hmotnost</th><td>2,3 kg / ks <small>± 10 %</small></td></tr>
+      <tr><th>Počet na 1 m²</th><td>4 ks</td></tr>
+      <tr><th>Pevnost v tlaku</th><td>520 kg/cm² <small>EN ISO 604-1</small></td></tr>
+      <tr><th>Chemická odolnost</th><td>Dobrá <small>EN ISO 26987</small></td></tr>
+      <tr><th>Tepelná vodivost</th><td>0,155 W/(m·K) <small>EN 12664</small></td></tr>
+      <tr><th>Protiskluznost</th><td>R10 <small>DIN 51130</small></td></tr>
+      <tr><th>Reakce na oheň</th><td>Bfl-s1 <small>EN 13501-1</small></td></tr>
+      <tr><th>Pokládka</th><td>Volná na rovný tvrdý podklad, při vyšší zátěži fixace nebo lepení</td></tr>
+    </tbody>
+  </table>
+</section>'''),
  dict(id='dotazy', name='Časté dotazy', cls='sjx-faq, sjx-faq-item, sjx-morefaq',
   what='Otázky, které zákazníci k produktu opravdu kladou. Zavřené, otevírají se kliknutím.',
   rules=['4 až 6 otázek k tomuto produktu. Otázka tak, jak by ji napsal zákazník, odpověď 1 až 3 věty s číslem.',
@@ -176,6 +204,7 @@ MATRIX = [
  ('Výhody 6 nebo 8', ['ano', 'jen platné pro ECO', 'ano', 'jen ověřené u Láďi', 'jen ověřené u Láďi', 'ne']),
  ('Tooltipy', ['automaticky', 'automaticky', 'automaticky', 'vlastní, jen s fakty', 'vlastní, jen s fakty', 'ne']),
  ('Galerie', ['barvy, vzory, potisk', 'barvy, vzory', 'barvy setu', 'vlastní fotky', 'vlastní fotky', 'ne']),
+ ('Technický popis', ['ano, podle technického listu', 'jen hodnoty platné pro ECO', 'podle dlaždice v setu', 'ano, podle technického listu', 'ano, podle technického listu', 'ne']),
  ('Časté dotazy', ['4 až 6 k produktu', '4 až 6 k produktu', '3 až 4', '4 až 6, jediné na stránce', '4 až 6, jediné na stránce', '0 až 3']),
  ('Banner plánek', ['ano', 'ano', 'ano', 'ano', 'ano', 'ne']),
 ]
@@ -339,7 +368,7 @@ pre{{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pa
 <header class="ds-top"><div class="ds-wrap">
 <h1>Stavebnice popisů produktů SimpleJack</h1>
 <p>Z jakých bloků se skládá popis produktu, které bloky patří ke kterému typu produktu a jak je napsat. Pro agenturu, SimpleJack i AI, které popisy píše.</p>
-<p class="ds-meta">Verze {VERZE}, {DATUM}. Vinylová šablona je schválená, guma, plast a doplňky jsou návrh. Ikony a tooltipy zatím běží jen v testovací verzi webu.</p>
+<p class="ds-meta">Verze {VERZE}, {DATUM}. Nově blok <a href="#b-technicky" style="color:#fff">Technický popis</a>. Vinylová šablona je schválená, guma, plast a doplňky jsou návrh. Ikony, tooltipy a vzhled technického popisu zatím běží jen v testovací verzi webu.</p>
 </div></header>
 <nav class="ds-nav" aria-label="Obsah"><div class="ds-wrap">''' + ''.join(f'<a href="#{i}">{t}</a>' for i, t in nav) + '''</div></nav>
 <main>''')
@@ -399,10 +428,10 @@ pre{{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pa
 </div></section>''')
     # dál
     o.append('''<section class="ds-sec" id="dal"><div class="ds-wrap"><h2>Co ještě chybí</h2><ul class="ds-list">
-<li>Pustit ikony a tooltipy všem zákazníkům (dnes jen testovací verze). Do té doby nové výhody na webu nebudou mít ikonu.</li>
+<li>Pustit ikony, tooltipy a vzhled technického popisu všem zákazníkům (dnes jen testovací verze). Do té doby nové výhody na webu nebudou mít ikonu a technický popis bude jako obyčejná tabulka.</li>
 <li>Potvrdit s Láďou obsah pro gumu, plast a doplňky: platné výhody, záruky, videa a dotazy.</li>
 <li>Bloky pro články na blogu.</li>
-<li>Upozornění, kde výrobek nepoužívat (hlavně guma), a tabulka parametrů pro produkty, které ji potřebují.</li>
+<li>Upozornění, kde výrobek nepoužívat (hlavně guma).</li>
 </ul></div></section>
 </main>''')
     o.append(f'<footer class="ds-foot"><div class="ds-wrap">Stavebnice popisů SimpleJack, verze {VERZE}, {DATUM}. Vzhled bloků je v souborech css/simplejack.css a test/sj-test.css v repozitáři Schreibeek/simplejack.</div></footer>')
@@ -442,6 +471,7 @@ PROMPT = f'''Napiš popis produktu pro e-shop simplejack.cz jako HTML podle prav
 Produkt: [název]
 Typ: [vinyl / vinyl ECO / set Style / guma / plast / doplněk]
 Fakta z adminu: [parametry, záruka, rozměr, tloušťka, barvy]
+Technický list: [údaje s normami pro tenhle produkt, nebo žádný]
 K čemu slouží a kam se hodí: [...]
 Video na YouTube: [adresa, nebo žádné]
 Dotazy zákazníků k produktu: [...]
@@ -472,6 +502,7 @@ def pravidla():
     L.append('\n## Kontrola před odevzdáním\n')
     L += ['- Nadpis h2 patří tomuto produktu: typ, SimpleJack, řada a dezén nebo model, bez rozměru.', '- Lišta má přesně 3 položky, výhod je 6 nebo 8.',
           '- Záruka odpovídá adminu, 2 roky se nezvýrazňují.', '- Karta se zárukou má odznak, 2 až 3 body a poznámku, jinak tam není.', '- Video ukazuje tenhle typ produktu, jinak blok chybí.',
+          '- Technický popis má aspoň 6 řádků, hodnoty sedí s parametry produktu a normy jsou v <small>, jinak blok chybí.',
           '- Žádné style="", vlastní třídy, emoji ani dlouhé pomlčky.', '- Každé číslo pochází ze zadaných faktů.']
     return '\n'.join(L) + '\n'
 

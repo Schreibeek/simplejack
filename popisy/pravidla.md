@@ -1,6 +1,6 @@
 # Stavebnice popisů produktů SimpleJack - pravidla pro AI
 
-Verze 0.2, 9. 12. 2026. Stránka s náhledy: https://schreibeek.github.io/simplejack/popisy/
+Verze 0.3, 22. 12. 2026. Stránka s náhledy: https://schreibeek.github.io/simplejack/popisy/
 
 Píšeš popis produktu pro e-shop simplejack.cz (Shoptet). SimpleJack prodává zátěžové podlahy: vinylové, gumové a plastové dlaždice do garáží, dílen, skladů a posiloven. Výstup je HTML, které se vloží do pole Popis v Shoptetu. Vzhled řeší CSS webu, ty píšeš jen obsah ve třídách níže.
 
@@ -25,6 +25,7 @@ Píšeš popis produktu pro e-shop simplejack.cz (Shoptet). SimpleJack prodává
 - **Výhody 6 nebo 8:** Vinyl: ano; Vinyl ECO: jen platné pro ECO; Sety Style: ano; Guma: jen ověřené u Láďi; Plast: jen ověřené u Láďi; Doplňky: ne
 - **Tooltipy:** Vinyl: automaticky; Vinyl ECO: automaticky; Sety Style: automaticky; Guma: vlastní, jen s fakty; Plast: vlastní, jen s fakty; Doplňky: ne
 - **Galerie:** Vinyl: barvy, vzory, potisk; Vinyl ECO: barvy, vzory; Sety Style: barvy setu; Guma: vlastní fotky; Plast: vlastní fotky; Doplňky: ne
+- **Technický popis:** Vinyl: ano, podle technického listu; Vinyl ECO: jen hodnoty platné pro ECO; Sety Style: podle dlaždice v setu; Guma: ano, podle technického listu; Plast: ano, podle technického listu; Doplňky: ne
 - **Časté dotazy:** Vinyl: 4 až 6 k produktu; Vinyl ECO: 4 až 6 k produktu; Sety Style: 3 až 4; Guma: 4 až 6, jediné na stránce; Plast: 4 až 6, jediné na stránce; Doplňky: 0 až 3
 - **Banner plánek:** Vinyl: ano; Vinyl ECO: ano; Sety Style: ano; Guma: ano; Plast: ano; Doplňky: ne
 
@@ -173,6 +174,40 @@ Barvy, vzory, potisk, detail zámku nebo realizace. 4 fotky, na počítači vedl
 </section>
 ```
 
+### Technický popis (sjx-specs)
+
+Přesná data pro toho, kdo porovnává nebo projektuje: složení, rozměry, zatížení, normy. Tabulka o dvou sloupcích před častými dotazy.
+
+- Jen s daty z technického listu výrobce nebo od Láďi. Aspoň 6 řádků, jinak blok vynechte, na pár údajů stačí Doplňkové parametry ze Shoptetu.
+- Jeden řádek je jeden údaj. Vlevo název do 4 slov, vpravo hodnota s jednotkou, norma za ní v <small>.
+- Pořadí řádků: materiál a složení, rozměry, hmotnost, zatížení a odolnost, protiskluz a oheň, pokládka a podklad, certifikace. Řádek bez údaje vynechte.
+- Hodnoty musí sedět s Doplňkovými parametry u stejného produktu. Když se liší, zeptejte se Láďi, která platí, a opravte i druhé místo.
+- Technický list výrobce mívá vedle sebe víc řad. Berte jen sloupec, který sedí tloušťkou i rozměrem.
+- Vinyl ECO: technický list Fortelock negarantuje u recyklátu hmotnost, oblast užití, rozměrovou stálost, protiskluz, pevnost v tlaku ani elektrostatické vlastnosti. Tyto řádky jen s hodnotou od Láďi.
+- Co třída nebo norma znamená, vysvětlete v častých dotazech (Co znamená Bfl-s1?). Cena, dostupnost a záruka do tabulky nepatří.
+
+```html
+<section>
+  <h3 class="sjx-h3">Technické parametry</h3>
+  <table class="sjx-specs">
+    <tbody>
+      <tr><th>Materiál</th><td>Homogenní PVC</td></tr>
+      <tr><th>Rozměr dlaždice</th><td>51 × 51 cm</td></tr>
+      <tr><th>Čistá pochozí plocha</th><td>49,65 × 49,65 cm</td></tr>
+      <tr><th>Tloušťka</th><td>7 mm</td></tr>
+      <tr><th>Hmotnost</th><td>2,3 kg / ks <small>± 10 %</small></td></tr>
+      <tr><th>Počet na 1 m²</th><td>4 ks</td></tr>
+      <tr><th>Pevnost v tlaku</th><td>520 kg/cm² <small>EN ISO 604-1</small></td></tr>
+      <tr><th>Chemická odolnost</th><td>Dobrá <small>EN ISO 26987</small></td></tr>
+      <tr><th>Tepelná vodivost</th><td>0,155 W/(m·K) <small>EN 12664</small></td></tr>
+      <tr><th>Protiskluznost</th><td>R10 <small>DIN 51130</small></td></tr>
+      <tr><th>Reakce na oheň</th><td>Bfl-s1 <small>EN 13501-1</small></td></tr>
+      <tr><th>Pokládka</th><td>Volná na rovný tvrdý podklad, při vyšší zátěži fixace nebo lepení</td></tr>
+    </tbody>
+  </table>
+</section>
+```
+
 ### Časté dotazy (sjx-faq, sjx-faq-item, sjx-morefaq)
 
 Otázky, které zákazníci k produktu opravdu kladou. Zavřené, otevírají se kliknutím.
@@ -273,5 +308,6 @@ Doplňují se samy podle textu. Jinou ikonu zadej třídou na položce lišty, n
 - Záruka odpovídá adminu, 2 roky se nezvýrazňují.
 - Karta se zárukou má odznak, 2 až 3 body a poznámku, jinak tam není.
 - Video ukazuje tenhle typ produktu, jinak blok chybí.
+- Technický popis má aspoň 6 řádků, hodnoty sedí s parametry produktu a normy jsou v <small>, jinak blok chybí.
 - Žádné style="", vlastní třídy, emoji ani dlouhé pomlčky.
 - Každé číslo pochází ze zadaných faktů.

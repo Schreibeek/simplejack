@@ -2,6 +2,11 @@
 
 Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzhledu (mezery, odsazení) se sem nepíšou.
 
+## 22. 12. 2026
+
+- Stavebnice popisů 0.3 (Freelo 31627114): nový blok Technický popis (třída sjx-specs), tabulka údajů z technického listu před častými dotazy. Je v blocích, v kostře, v tabulce podle typu produktu i v pravidlech pro AI. Předlohou byly tabulky u Dynasty KG20 a Ganima Skin, vzhled je podle šablony sjx.
+- Testovací verze (?sjtest=1): styl tabulky sjx-specs v test/sj-test.css. Bez něj je to obyčejná tabulka bez linek, takže pro zákazníky ho pustit spolu s faceliftem popisů. Na webu blok zatím žádný produkt nemá.
+
 ## 21. 12. 2026
 
 - Časté dotazy po sekcích pro všechny zákazníky (Freelo 33265503, schválil David). Na FAQ stránce (admin, Stránky, Nejčastější dotazy) je 25 otázek rozdělených pod 5 nadpisů h2: Výběr podlahy 3, Vinylové podlahy 6, Pokládka vinylu 7, Odolnost a údržba vinylu 6, Nákup a služby 3. Texty otázek a odpovědí beze změny, jen pořadí. Původní stav je v zalohy/2026-12-21-faq-stranka.html.

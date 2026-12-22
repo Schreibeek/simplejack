@@ -94,6 +94,19 @@ html.sj-test .sjx details.sjx-benefit[open] .sjx-tip { display: block; }
 @media (min-width: 601px) and (hover: hover) { html.sj-test .sjx details.sjx-benefit > summary:hover .sjx-tip { display: block; } }
 @media (max-width: 600px) { html.sj-test .sjx .sjx-tip { grid-column: 2 / 4; grid-row: 2; padding: 6px 0 2px; color: var(--sj-ink-muted); } }
 
+/* technický popis: tabulka název a hodnota, hranatá s jemnými linkami jako dotazy; norma v <small> šedě za hodnotou.
+   Selektory s table.sjx-specs, ať přebijí styly tabulek ze šablony Shoptetu. */
+html.sj-test .sjx table.sjx-specs { width: 100%; margin: 14px 0 30px; border: 1px solid var(--sj-line); border-collapse: collapse; background: #fff; font-size: 15px; line-height: 1.45; }
+html.sj-test .sjx table.sjx-specs th, html.sj-test .sjx table.sjx-specs td { height: auto; padding: 10px 14px; border: 0; border-top: 1px solid var(--sj-line); text-align: left; vertical-align: top; }
+html.sj-test .sjx table.sjx-specs tr:first-child > * { border-top: 0; }
+html.sj-test .sjx table.sjx-specs th { width: 36%; background: var(--sj-bg); color: var(--sj-brand); font-weight: 700; }
+html.sj-test .sjx table.sjx-specs td { background: #fff; color: var(--sj-ink); }
+html.sj-test .sjx table.sjx-specs small { display: inline-block; margin-left: 2px; color: var(--sj-ink-muted); font-size: 14px; }
+@media (max-width: 600px) {
+  html.sj-test .sjx table.sjx-specs th, html.sj-test .sjx table.sjx-specs td { padding: 9px 10px; }
+  html.sj-test .sjx table.sjx-specs th { width: 42%; }
+}
+
 /* ikony (stejné jako popisy/ikony/*.svg) */
 html.sj-test .sjx-i-puzzle{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h4a2.5 2.5 0 1 1 4 0h4v4a2.5 2.5 0 1 1 0 4v4H4z'/%3E%3C/svg%3E")}
 html.sj-test .sjx-i-tiles{--sjx-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'/%3E%3C/svg%3E")}

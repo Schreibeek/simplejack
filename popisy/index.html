@@ -102,7 +102,7 @@ pre{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pad
 <header class="ds-top"><div class="ds-wrap">
 <h1>Stavebnice popisů produktů SimpleJack</h1>
 <p>Z jakých bloků se skládá popis produktu, které bloky patří ke kterému typu produktu a jak je napsat. Pro agenturu, SimpleJack i AI, které popisy píše.</p>
-<p class="ds-meta">Verze 0.2, 9. 12. 2026. Vinylová šablona je schválená, guma, plast a doplňky jsou návrh. Ikony a tooltipy zatím běží jen v testovací verzi webu.</p>
+<p class="ds-meta">Verze 0.3, 22. 12. 2026. Nově blok <a href="#b-technicky" style="color:#fff">Technický popis</a>. Vinylová šablona je schválená, guma, plast a doplňky jsou návrh. Ikony, tooltipy a vzhled technického popisu zatím běží jen v testovací verzi webu.</p>
 </div></header>
 <nav class="ds-nav" aria-label="Obsah"><div class="ds-wrap"><a href="#postup">Postup</a><a href="#ukazka">Ukázka</a><a href="#typy">Podle typu produktu</a><a href="#kostra">Kostra</a><a href="#bloky">Bloky</a><a href="#ikony">Ikony</a><a href="#ton">Tón a pravidla</a><a href="#ai">Pro AI</a><a href="#dal">Co chybí</a></div></nav>
 <main>
@@ -117,7 +117,7 @@ pre{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pad
 </div></section>
 <section class="ds-sec" id="typy"><div class="ds-wrap"><h2>Které bloky podle typu produktu</h2>
 <p class="ds-lead">Všechny popisy mají stejné pořadí bloků. Liší se tím, které bloky se použijí a co v nich je. Blok, ke kterému nejsou fakta, se vynechá.</p>
-<table class="ds-table stack"><thead><tr><th>Blok</th><th>Vinyl<br><span class="ds-st">schváleno</span></th><th>Vinyl ECO<br><span class="ds-st">schváleno</span></th><th>Sety Style<br><span class="ds-st">schváleno</span></th><th>Guma<br><span class="ds-st n">návrh</span></th><th>Plast<br><span class="ds-st n">návrh</span></th><th>Doplňky<br><span class="ds-st n">návrh</span></th></tr></thead><tbody><tr><th>Úvod</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td data-l="Doplňky">ano, krátký</td></tr><tr><th>Úvodní lišta: 3 fakta</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td data-l="Doplňky">ano: rozměr, barvy, k čemu pasuje</td></tr><tr><th>Skvěle se hodí na</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td data-l="Doplňky">místo toho Pasuje k podlahám</td></tr><tr><th>Karta se zárukou</th><td data-l="Vinyl">12 let: Triton, Lara, Miranda</td><td data-l="Vinyl ECO">Lara a Miranda ECO 12 let ano, Eco Triton (2 roky) ne</td><td data-l="Sety Style">podle dlaždice v setu</td><td data-l="Guma">ne (většinou 2 roky)</td><td data-l="Plast">Dagoba 5 let, Cosmo a Monos 10 let</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Video</th><td data-l="Vinyl">pokládka vinylu</td><td data-l="Vinyl ECO">pokládka vinylu</td><td data-l="Sety Style">pokládka vinylu</td><td data-l="Guma">jen vlastní video</td><td data-l="Plast">jen vlastní video</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Výhody 6 nebo 8</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">jen platné pro ECO</td><td data-l="Sety Style">ano</td><td data-l="Guma">jen ověřené u Láďi</td><td data-l="Plast">jen ověřené u Láďi</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Tooltipy</th><td data-l="Vinyl">automaticky</td><td data-l="Vinyl ECO">automaticky</td><td data-l="Sety Style">automaticky</td><td data-l="Guma">vlastní, jen s fakty</td><td data-l="Plast">vlastní, jen s fakty</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Galerie</th><td data-l="Vinyl">barvy, vzory, potisk</td><td data-l="Vinyl ECO">barvy, vzory</td><td data-l="Sety Style">barvy setu</td><td data-l="Guma">vlastní fotky</td><td data-l="Plast">vlastní fotky</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Časté dotazy</th><td data-l="Vinyl">4 až 6 k produktu</td><td data-l="Vinyl ECO">4 až 6 k produktu</td><td data-l="Sety Style">3 až 4</td><td data-l="Guma">4 až 6, jediné na stránce</td><td data-l="Plast">4 až 6, jediné na stránce</td><td data-l="Doplňky">0 až 3</td></tr><tr><th>Banner plánek</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td class=no data-l="Doplňky">ne</td></tr></tbody></table>
+<table class="ds-table stack"><thead><tr><th>Blok</th><th>Vinyl<br><span class="ds-st">schváleno</span></th><th>Vinyl ECO<br><span class="ds-st">schváleno</span></th><th>Sety Style<br><span class="ds-st">schváleno</span></th><th>Guma<br><span class="ds-st n">návrh</span></th><th>Plast<br><span class="ds-st n">návrh</span></th><th>Doplňky<br><span class="ds-st n">návrh</span></th></tr></thead><tbody><tr><th>Úvod</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td data-l="Doplňky">ano, krátký</td></tr><tr><th>Úvodní lišta: 3 fakta</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td data-l="Doplňky">ano: rozměr, barvy, k čemu pasuje</td></tr><tr><th>Skvěle se hodí na</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td data-l="Doplňky">místo toho Pasuje k podlahám</td></tr><tr><th>Karta se zárukou</th><td data-l="Vinyl">12 let: Triton, Lara, Miranda</td><td data-l="Vinyl ECO">Lara a Miranda ECO 12 let ano, Eco Triton (2 roky) ne</td><td data-l="Sety Style">podle dlaždice v setu</td><td data-l="Guma">ne (většinou 2 roky)</td><td data-l="Plast">Dagoba 5 let, Cosmo a Monos 10 let</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Video</th><td data-l="Vinyl">pokládka vinylu</td><td data-l="Vinyl ECO">pokládka vinylu</td><td data-l="Sety Style">pokládka vinylu</td><td data-l="Guma">jen vlastní video</td><td data-l="Plast">jen vlastní video</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Výhody 6 nebo 8</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">jen platné pro ECO</td><td data-l="Sety Style">ano</td><td data-l="Guma">jen ověřené u Láďi</td><td data-l="Plast">jen ověřené u Láďi</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Tooltipy</th><td data-l="Vinyl">automaticky</td><td data-l="Vinyl ECO">automaticky</td><td data-l="Sety Style">automaticky</td><td data-l="Guma">vlastní, jen s fakty</td><td data-l="Plast">vlastní, jen s fakty</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Galerie</th><td data-l="Vinyl">barvy, vzory, potisk</td><td data-l="Vinyl ECO">barvy, vzory</td><td data-l="Sety Style">barvy setu</td><td data-l="Guma">vlastní fotky</td><td data-l="Plast">vlastní fotky</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Technický popis</th><td data-l="Vinyl">ano, podle technického listu</td><td data-l="Vinyl ECO">jen hodnoty platné pro ECO</td><td data-l="Sety Style">podle dlaždice v setu</td><td data-l="Guma">ano, podle technického listu</td><td data-l="Plast">ano, podle technického listu</td><td class=no data-l="Doplňky">ne</td></tr><tr><th>Časté dotazy</th><td data-l="Vinyl">4 až 6 k produktu</td><td data-l="Vinyl ECO">4 až 6 k produktu</td><td data-l="Sety Style">3 až 4</td><td data-l="Guma">4 až 6, jediné na stránce</td><td data-l="Plast">4 až 6, jediné na stránce</td><td data-l="Doplňky">0 až 3</td></tr><tr><th>Banner plánek</th><td data-l="Vinyl">ano</td><td data-l="Vinyl ECO">ano</td><td data-l="Sety Style">ano</td><td data-l="Guma">ano</td><td data-l="Plast">ano</td><td class=no data-l="Doplňky">ne</td></tr></tbody></table>
 <div class="ds-types"><div><h3>Vinyl</h3><span class="ds-st">schváleno</span><p class="w">Triton, Lara, Miranda, Flexor, Solum, Caladan, Stelar, Tex.</p><p>Vzor: Triton Positron. Celá kostra. Záruku 12 let jen u Tritonu, Lary a Mirandy, ostatní podle adminu (Solum Skin má 2 roky).</p></div><div><h3>Vinyl ECO</h3><span class="ds-st">schváleno</span><p class="w">Eco Triton, Eco Stelar, Trantor, Lara a Miranda ECO.</p><p>Vzor: (Test) Eco Lara. Pozor na záruku: Eco Triton má 2 roky, takže bez karty se zárukou a bez výhody Záruka 12 let.</p></div><div><h3>Sety Style</h3><span class="ds-st">schváleno</span><p class="w">TP01 až TP26, ETP01 až ETP09.</p><p>Jako vinyl. Popis musí být celý v &lt;div class="sjx"&gt; (35 setům dnes chybí, facelift ho doplní sám). Nadpis zkontrolovat, TP12 má nadpis Tritonu.</p></div><div><h3>Guma</h3><span class="ds-st n">návrh</span><p class="w">PuzzleGym, PuzzleAlto, Vulcan a další.</p><p>Stejná kostra, jiný obsah: bez vinylového videa, bez karty se zárukou, výhody a tooltipy jen ověřené. Dotazy psané pro gumu (záložka Časté dotazy u gumy není).</p></div><div><h3>Plast</h3><span class="ds-st n">návrh</span><p class="w">Dagoba, Cosmo, Monos, Fobos.</p><p>Stejná kostra jako guma, ale karta se zárukou ano (Dagoba 5 let, Cosmo a Monos 10 let).</p></div><div><h3>Doplňky</h3><span class="ds-st n">návrh</span><p class="w">Nájezdy, rohy, soklové lišty.</p><p>Krátce: úvod, lišta se 3 fakty (rozměr, barvy, k jaké podlaze pasuje) a karta Pasuje k podlahám. Bez videa, výhod a banneru.</p></div></div>
 </div></section>
 <section class="ds-sec" id="kostra"><div class="ds-wrap"><h2>Kostra celého popisu</h2>
@@ -183,6 +183,25 @@ pre{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pad
     &lt;div class="plus-gallery-item"&gt;&lt;a href="FOTKA-4.jpg"&gt;&lt;img src="FOTKA-4.jpg" alt="Zakončení nájezdem"&gt;&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;p&gt;&lt;strong&gt;Barvy&lt;/strong&gt; lze libovolně kombinovat a vytvořit originální vzor nebo lem. Zakázkový potisk vyrobíme na přání.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+  &lt;h3 class="sjx-h3"&gt;Technické parametry&lt;/h3&gt;
+  &lt;table class="sjx-specs"&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th&gt;Materiál&lt;/th&gt;&lt;td&gt;Homogenní PVC&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Rozměr dlaždice&lt;/th&gt;&lt;td&gt;51 × 51 cm&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Čistá pochozí plocha&lt;/th&gt;&lt;td&gt;49,65 × 49,65 cm&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Tloušťka&lt;/th&gt;&lt;td&gt;7 mm&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Hmotnost&lt;/th&gt;&lt;td&gt;2,3 kg / ks &lt;small&gt;± 10 %&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Počet na 1 m²&lt;/th&gt;&lt;td&gt;4 ks&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Pevnost v tlaku&lt;/th&gt;&lt;td&gt;520 kg/cm² &lt;small&gt;EN ISO 604-1&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Chemická odolnost&lt;/th&gt;&lt;td&gt;Dobrá &lt;small&gt;EN ISO 26987&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Tepelná vodivost&lt;/th&gt;&lt;td&gt;0,155 W/(m·K) &lt;small&gt;EN 12664&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Protiskluznost&lt;/th&gt;&lt;td&gt;R10 &lt;small&gt;DIN 51130&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Reakce na oheň&lt;/th&gt;&lt;td&gt;Bfl-s1 &lt;small&gt;EN 13501-1&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Pokládka&lt;/th&gt;&lt;td&gt;Volná na rovný tvrdý podklad, při vyšší zátěži fixace nebo lepení&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
 &lt;/section&gt;
 &lt;h3 class="sjx-h3"&gt;Nejčastější dotazy k podlaze&lt;/h3&gt;
 &lt;section class="sjx-faq"&gt;
@@ -372,6 +391,45 @@ pre{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pad
   &lt;/div&gt;
   &lt;p&gt;&lt;strong&gt;Barvy&lt;/strong&gt; lze libovolně kombinovat a vytvořit originální vzor nebo lem. Zakázkový potisk vyrobíme na přání.&lt;/p&gt;
 &lt;/section&gt;</pre></div></details></div></article>
+<article class="ds-block" id="b-technicky"><div><h3>Technický popis</h3><p class="ds-cls">sjx-specs</p><p>Přesná data pro toho, kdo porovnává nebo projektuje: složení, rozměry, zatížení, normy. Tabulka o dvou sloupcích před častými dotazy.</p><ul class="r"><li>Jen s daty z technického listu výrobce nebo od Láďi. Aspoň 6 řádků, jinak blok vynechte, na pár údajů stačí Doplňkové parametry ze Shoptetu.</li><li>Jeden řádek je jeden údaj. Vlevo název do 4 slov, vpravo hodnota s jednotkou, norma za ní v &lt;small&gt;.</li><li>Pořadí řádků: materiál a složení, rozměry, hmotnost, zatížení a odolnost, protiskluz a oheň, pokládka a podklad, certifikace. Řádek bez údaje vynechte.</li><li>Hodnoty musí sedět s Doplňkovými parametry u stejného produktu. Když se liší, zeptejte se Láďi, která platí, a opravte i druhé místo.</li><li>Technický list výrobce mívá vedle sebe víc řad. Berte jen sloupec, který sedí tloušťkou i rozměrem.</li><li>Vinyl ECO: technický list Fortelock negarantuje u recyklátu hmotnost, oblast užití, rozměrovou stálost, protiskluz, pevnost v tlaku ani elektrostatické vlastnosti. Tyto řádky jen s hodnotou od Láďi.</li><li>Co třída nebo norma znamená, vysvětlete v častých dotazech (Co znamená Bfl-s1?). Cena, dostupnost a záruka do tabulky nepatří.</li></ul></div>
+<div><div class="ds-prev"><div class="sjx"><section>
+  <h3 class="sjx-h3">Technické parametry</h3>
+  <table class="sjx-specs">
+    <tbody>
+      <tr><th>Materiál</th><td>Homogenní PVC</td></tr>
+      <tr><th>Rozměr dlaždice</th><td>51 × 51 cm</td></tr>
+      <tr><th>Čistá pochozí plocha</th><td>49,65 × 49,65 cm</td></tr>
+      <tr><th>Tloušťka</th><td>7 mm</td></tr>
+      <tr><th>Hmotnost</th><td>2,3 kg / ks <small>± 10 %</small></td></tr>
+      <tr><th>Počet na 1 m²</th><td>4 ks</td></tr>
+      <tr><th>Pevnost v tlaku</th><td>520 kg/cm² <small>EN ISO 604-1</small></td></tr>
+      <tr><th>Chemická odolnost</th><td>Dobrá <small>EN ISO 26987</small></td></tr>
+      <tr><th>Tepelná vodivost</th><td>0,155 W/(m·K) <small>EN 12664</small></td></tr>
+      <tr><th>Protiskluznost</th><td>R10 <small>DIN 51130</small></td></tr>
+      <tr><th>Reakce na oheň</th><td>Bfl-s1 <small>EN 13501-1</small></td></tr>
+      <tr><th>Pokládka</th><td>Volná na rovný tvrdý podklad, při vyšší zátěži fixace nebo lepení</td></tr>
+    </tbody>
+  </table>
+</section></div></div>
+<details class="ds-code"><summary>HTML ke zkopírování</summary><div class="ds-pre"><button class="ds-copy" type="button">Kopírovat</button><pre>&lt;section&gt;
+  &lt;h3 class="sjx-h3"&gt;Technické parametry&lt;/h3&gt;
+  &lt;table class="sjx-specs"&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th&gt;Materiál&lt;/th&gt;&lt;td&gt;Homogenní PVC&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Rozměr dlaždice&lt;/th&gt;&lt;td&gt;51 × 51 cm&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Čistá pochozí plocha&lt;/th&gt;&lt;td&gt;49,65 × 49,65 cm&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Tloušťka&lt;/th&gt;&lt;td&gt;7 mm&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Hmotnost&lt;/th&gt;&lt;td&gt;2,3 kg / ks &lt;small&gt;± 10 %&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Počet na 1 m²&lt;/th&gt;&lt;td&gt;4 ks&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Pevnost v tlaku&lt;/th&gt;&lt;td&gt;520 kg/cm² &lt;small&gt;EN ISO 604-1&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Chemická odolnost&lt;/th&gt;&lt;td&gt;Dobrá &lt;small&gt;EN ISO 26987&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Tepelná vodivost&lt;/th&gt;&lt;td&gt;0,155 W/(m·K) &lt;small&gt;EN 12664&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Protiskluznost&lt;/th&gt;&lt;td&gt;R10 &lt;small&gt;DIN 51130&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Reakce na oheň&lt;/th&gt;&lt;td&gt;Bfl-s1 &lt;small&gt;EN 13501-1&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th&gt;Pokládka&lt;/th&gt;&lt;td&gt;Volná na rovný tvrdý podklad, při vyšší zátěži fixace nebo lepení&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/section&gt;</pre></div></details></div></article>
 <article class="ds-block" id="b-dotazy"><div><h3>Časté dotazy</h3><p class="ds-cls">sjx-faq, sjx-faq-item, sjx-morefaq</p><p>Otázky, které zákazníci k produktu opravdu kladou. Zavřené, otevírají se kliknutím.</p><ul class="r"><li>4 až 6 otázek k tomuto produktu. Otázka tak, jak by ji napsal zákazník, odpověď 1 až 3 věty s číslem.</li><li>U vinylu je pod popisem i záložka Časté dotazy (25 obecných otázek). V popisu nechte jen dotazy k tomuto produktu, obecné neopakujte.</li><li>U gumy a plastu záložka není, dotazy v popisu jsou jediné.</li><li>Na konec odkaz na stránku Nejčastější dotazy.</li></ul></div>
 <div><div class="ds-prev"><div class="sjx"><h3 class="sjx-h3">Nejčastější dotazy k podlaze</h3>
 <section class="sjx-faq">
@@ -428,6 +486,7 @@ pre{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pad
 Produkt: [název]
 Typ: [vinyl / vinyl ECO / set Style / guma / plast / doplněk]
 Fakta z adminu: [parametry, záruka, rozměr, tloušťka, barvy]
+Technický list: [údaje s normami pro tenhle produkt, nebo žádný]
 K čemu slouží a kam se hodí: [...]
 Video na YouTube: [adresa, nebo žádné]
 Dotazy zákazníků k produktu: [...]
@@ -435,13 +494,13 @@ Dotazy zákazníků k produktu: [...]
 Použij jen fakta výše. Co chybí, vynech, nic si nedomýšlej. Vrať jen HTML v jednom &lt;div class="sjx"&gt;.</pre></div>
 </div></section>
 <section class="ds-sec" id="dal"><div class="ds-wrap"><h2>Co ještě chybí</h2><ul class="ds-list">
-<li>Pustit ikony a tooltipy všem zákazníkům (dnes jen testovací verze). Do té doby nové výhody na webu nebudou mít ikonu.</li>
+<li>Pustit ikony, tooltipy a vzhled technického popisu všem zákazníkům (dnes jen testovací verze). Do té doby nové výhody na webu nebudou mít ikonu a technický popis bude jako obyčejná tabulka.</li>
 <li>Potvrdit s Láďou obsah pro gumu, plast a doplňky: platné výhody, záruky, videa a dotazy.</li>
 <li>Bloky pro články na blogu.</li>
-<li>Upozornění, kde výrobek nepoužívat (hlavně guma), a tabulka parametrů pro produkty, které ji potřebují.</li>
+<li>Upozornění, kde výrobek nepoužívat (hlavně guma).</li>
 </ul></div></section>
 </main>
-<footer class="ds-foot"><div class="ds-wrap">Stavebnice popisů SimpleJack, verze 0.2, 9. 12. 2026. Vzhled bloků je v souborech css/simplejack.css a test/sj-test.css v repozitáři Schreibeek/simplejack.</div></footer>
+<footer class="ds-foot"><div class="ds-wrap">Stavebnice popisů SimpleJack, verze 0.3, 22. 12. 2026. Vzhled bloků je v souborech css/simplejack.css a test/sj-test.css v repozitáři Schreibeek/simplejack.</div></footer>
 <script>
 {
   document.querySelectorAll('.ds-copy').forEach(function (b) {
