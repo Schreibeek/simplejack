@@ -6,10 +6,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(REPO, 'popisy', '_artifact')  # náhled pro Claude artifact, do repozitáře nepatří
 SHOTS = os.path.join(REPO, 'popisy', 'ukazka')
 DATUM = '22. 12. 2026'
-VERZE = '0.3'
+VERZE = '0.4'
 RAW = 'https://raw.githubusercontent.com/Schreibeek/simplejack/main/popisy/pravidla.md'
 PAGE = 'https://schreibeek.github.io/simplejack/popisy/'
-TRITON = 'https://www.simplejack.cz/vinylova-prumyslova-dlazdice-simplejack-triton-positron/?sjtest=1'
+TRITON = 'https://www.simplejack.cz/vinylova-prumyslova-dlazdice-simplejack-triton-positron/'
 
 def esc(s): return html.escape(s, quote=False)
 
@@ -88,7 +88,7 @@ BLOCKS = [
 </section>'''),
  dict(id='vyhody', name='Výhody s ikonami a tooltipy', cls='sjx-benefits, sjx-benefit',
   what='Krátký výčet, který se dá přelétnout očima. Na počítači dva sloupce, na mobilu jeden.',
-  rules=['6 nebo 8 výhod, aby mřížka neměla díru. 3 až 6 slov, bez tečky.',
+  rules=['6 nebo 8 výhod, aby mřížka neměla díru. Bez tečky a na jeden řádek: nejvýš 32 znaků, s tooltipem 29. Odvětrávání proti vlhkosti, ne Odvětrávaná podlaha proti vlhkosti.',
          'Jen výhody, které produkt opravdu má. Záruka 12 let jen u řad, které ji mají.',
          'Ikona se doplní sama podle slov: pokládka (dílek), údržba (jiskra), výroba (továrna), protiskluz (bota), teplo (topení), vlhkost nebo odvětrání (vzduch), vibrace (vlna), záruka (štít), životnost (hodiny), recyklace (šipky), antistatické (blesk), oheň (plamen), odolnost (štít). Jinak fajfka. Jinou zadáte třídou: &lt;div class="sjx-benefit sjx-i-shield"&gt;.',
          'Tooltip (i) se doplní sám: u pokládky jen u vinylu (text je o zámcích vinylu, u gumy a plastu se nepřidá), u údržby když popis zmiňuje PUR lak, u odvětrávání když zmiňuje ventilační kanálky. Na počítači bublina po najetí myší, na mobilu se rozbalí pod položkou.',
@@ -103,7 +103,7 @@ BLOCKS = [
     <div class="sjx-benefit">Snadná a rychlá údržba</div>
     <div class="sjx-benefit">Kvalitní česká výroba</div>
     <div class="sjx-benefit">Bezpečný protiskluzový povrch</div>
-    <details class="sjx-benefit"><summary class="sjx-i-air">Odvětrávaná podlaha proti vlhkosti<span class="sjx-tip">Ventilační kanálky na spodní straně nechají podklad větrat. Vlhkost se nedrží, nic nezahnívá ani nezapáchá.</span></summary></details>
+    <details class="sjx-benefit"><summary class="sjx-i-air">Odvětrávání proti vlhkosti<span class="sjx-tip">Ventilační kanálky na spodní straně nechají podklad větrat. Vlhkost se nedrží, nic nezahnívá ani nezapáchá.</span></summary></details>
   </div>
 </section>'''),
  dict(id='galerie', name='Galerie a přizpůsobení', cls='sjx-gallery',
@@ -211,7 +211,7 @@ MATRIX = [
 TYPE_NOTES = [
  ('Vinyl', 'schváleno', 'Triton, Lara, Miranda, Flexor, Solum, Caladan, Stelar, Tex.', 'Vzor: Triton Positron. Celá kostra. Záruku 12 let jen u Tritonu, Lary a Mirandy, ostatní podle adminu (Solum Skin má 2 roky).'),
  ('Vinyl ECO', 'schváleno', 'Eco Triton, Eco Stelar, Trantor, Lara a Miranda ECO.', 'Vzor: (Test) Eco Lara. Pozor na záruku: Eco Triton má 2 roky, takže bez karty se zárukou a bez výhody Záruka 12 let.'),
- ('Sety Style', 'schváleno', 'TP01 až TP26, ETP01 až ETP09.', 'Jako vinyl. Popis musí být celý v &lt;div class="sjx"&gt; (35 setům dnes chybí, facelift ho doplní sám). Nadpis zkontrolovat, TP12 má nadpis Tritonu.'),
+ ('Sety Style', 'schváleno', 'TP01 až TP26, ETP01 až ETP09.', 'Jako vinyl. Popis musí být celý v &lt;div class="sjx"&gt; (35 setům dnes chybí, web ho doplní sám). Nadpis zkontrolovat, TP12 má nadpis Tritonu.'),
  ('Guma', 'návrh', 'PuzzleGym, PuzzleAlto, Vulcan a další.', 'Stejná kostra, jiný obsah: bez vinylového videa, bez karty se zárukou, výhody a tooltipy jen ověřené. Dotazy psané pro gumu (záložka Časté dotazy u gumy není).'),
  ('Plast', 'návrh', 'Dagoba, Cosmo, Monos, Fobos.', 'Stejná kostra jako guma, ale karta se zárukou ano (Dagoba 5 let, Cosmo a Monos 10 let).'),
  ('Doplňky', 'návrh', 'Nájezdy, rohy, soklové lišty.', 'Krátce: úvod, lišta se 3 fakty (rozměr, barvy, k jaké podlaze pasuje) a karta Pasuje k podlahám. Bez videa, výhod a banneru.'),
@@ -265,7 +265,7 @@ def build_page(css_prefix, shot_prefix):
            ('ikony', 'Ikony'), ('ton', 'Tón a pravidla'), ('ai', 'Pro AI'), ('dal', 'Co chybí')]
     o = []
     o.append(f'''<!DOCTYPE html>
-<html lang="cs" class="sj-test">
+<html lang="cs" class="sj-sjx">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -274,7 +274,6 @@ def build_page(css_prefix, shot_prefix):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&display=swap">
 <link rel="stylesheet" href="{css_prefix}css/simplejack.css">
-<link rel="stylesheet" href="{css_prefix}test/sj-test.css">
 <style>
 /* VOICE: věcná řemeslná příručka, jako list ze vzorníku podlah
    IDEA: vzorník: každý blok leží na bílém podkladu jako vzorek, vedle štítek s pravidly
@@ -368,7 +367,7 @@ pre{{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pa
 <header class="ds-top"><div class="ds-wrap">
 <h1>Stavebnice popisů produktů SimpleJack</h1>
 <p>Z jakých bloků se skládá popis produktu, které bloky patří ke kterému typu produktu a jak je napsat. Pro agenturu, SimpleJack i AI, které popisy píše.</p>
-<p class="ds-meta">Verze {VERZE}, {DATUM}. Nově blok <a href="#b-technicky" style="color:#fff">Technický popis</a>. Vinylová šablona je schválená, guma, plast a doplňky jsou návrh. Ikony, tooltipy a vzhled technického popisu zatím běží jen v testovací verzi webu.</p>
+<p class="ds-meta">Verze {VERZE}, {DATUM}. Nově blok <a href="#b-technicky" style="color:#fff">Technický popis</a>. Vinylová šablona je schválená, guma, plast a doplňky jsou návrh. Od 22. 12. 2026 vidí nový vzhled s ikonami a tooltipy všichni zákazníci.</p>
 </div></header>
 <nav class="ds-nav" aria-label="Obsah"><div class="ds-wrap">''' + ''.join(f'<a href="#{i}">{t}</a>' for i, t in nav) + '''</div></nav>
 <main>''')
@@ -382,7 +381,7 @@ pre{{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pa
 <figure><img src="{shot_prefix}triton-novy-design-pocitac.jpg" alt="Popis Triton Positron v novém vzhledu na počítači" width="1208" height="2554" loading="lazy"><figcaption>Počítač</figcaption></figure>
 <figure><div class="ds-frame"><img src="{shot_prefix}triton-novy-design-mobil.jpg" alt="Popis Triton Positron v novém vzhledu na mobilu" width="519" height="3888" loading="lazy"></div><figcaption>Mobil (posouvá se, končí galerií; dotazy a banner jsou stejné jako na počítači)</figcaption></figure>
 </div>
-<p class="ds-note">Naživo: <a href="{TRITON}">Triton Positron s ?sjtest=1</a>. Odkaz zapne v prohlížeči testovací verzi, vypíná se odkazem ve štítku vlevo dole. Zákazníci zatím vidí popis bez ikon.</p>
+<p class="ds-note">Naživo: <a href="{TRITON}">Triton Positron</a>.</p>
 </div></section>''')
     # typy
     th = ''.join(f'<th>{t}<br><span class="ds-st{"" if s == "schváleno" else " n"}">{s}</span></th>' for t, s in zip(TYPES, STATUS))
@@ -428,13 +427,12 @@ pre{{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pa
 </div></section>''')
     # dál
     o.append('''<section class="ds-sec" id="dal"><div class="ds-wrap"><h2>Co ještě chybí</h2><ul class="ds-list">
-<li>Pustit ikony, tooltipy a vzhled technického popisu všem zákazníkům (dnes jen testovací verze). Do té doby nové výhody na webu nebudou mít ikonu a technický popis bude jako obyčejná tabulka.</li>
 <li>Potvrdit s Láďou obsah pro gumu, plast a doplňky: platné výhody, záruky, videa a dotazy.</li>
 <li>Bloky pro články na blogu.</li>
 <li>Upozornění, kde výrobek nepoužívat (hlavně guma).</li>
 </ul></div></section>
 </main>''')
-    o.append(f'<footer class="ds-foot"><div class="ds-wrap">Stavebnice popisů SimpleJack, verze {VERZE}, {DATUM}. Vzhled bloků je v souborech css/simplejack.css a test/sj-test.css v repozitáři Schreibeek/simplejack.</div></footer>')
+    o.append(f'<footer class="ds-foot"><div class="ds-wrap">Stavebnice popisů SimpleJack, verze {VERZE}, {DATUM}. Vzhled bloků je v souboru css/simplejack.css v repozitáři Schreibeek/simplejack.</div></footer>')
     o.append('''<script>
 {
   document.querySelectorAll('.ds-copy').forEach(function (b) {
@@ -457,14 +455,14 @@ pre{{margin:0;overflow:auto;max-height:560px;background:#10272d;color:#e4eef0;pa
 </script>
 </body>
 </html>''')
-    js = open(f'{REPO}/test/sj-test.js').read()
+    js = open(f'{REPO}/js/simplejack.js').read()
     a = js.index('  var SJX_STRIP'); b = js.index("    if (n) log('facelift popisu")
     b = js.index('\n  }', b) + 4
     code = js[a:b].replace("qsa('#description .basic-description')", "qsa('.ds-prev')")
     helpers = ("  var d = document;\n  function qs(s, c) { return (c || d).querySelector(s); }\n  function qsa(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }\n"
                "  function norm(s) { return String(s || '').replace(/\\s+/g, ' ').trim(); }\n  function low(s) { return norm(s).toLowerCase(); }\n  function log() {}\n")
     page = '\n'.join(o)
-    return page.replace('  FACELIFT\n', '  // ikony a tooltipy v náhledech: stejný kód jako facelift na webu (test/sj-test.js)\n' + helpers + code + '\n  sjxFacelift();\n')
+    return page.replace('  FACELIFT\n', '  // ikony a tooltipy v náhledech: stejný kód jako na webu (js/simplejack.js)\n' + helpers + code + '\n  sjxFacelift();\n')
 
 PROMPT = f'''Napiš popis produktu pro e-shop simplejack.cz jako HTML podle pravidel na {RAW}
 
@@ -511,13 +509,13 @@ def main():
     open(f'{REPO}/popisy/index.html', 'w').write(build_page('../', 'ukazka/'))
     open(f'{REPO}/popisy/pravidla.md', 'w').write(pravidla())
     os.makedirs(f'{ART}/css', exist_ok=True); os.makedirs(f'{ART}/ukazka', exist_ok=True)
-    # do náhledu jen styly popisů: :root a sekce sjx ze simplejack.css + facelift ze sj-test.css
-    a = open(f'{REPO}/css/simplejack.css').read().split('\n'); b = open(f'{REPO}/test/sj-test.css').read()
+    # do náhledu jen styly popisů ze simplejack.css: :root, sekce sjx a ikony s tooltipy (html.sj-sjx)
+    b = open(f'{REPO}/css/simplejack.css').read(); a = b.split('\n')
     i = a.index('/* Base */'); j = next(k for k in range(i, len(a)) if 'sjx-morefaq a:hover' in a[k])
-    open(f'{ART}/css/sjx-nahled.css', 'w').write(a[0] + '\n' + '\n'.join(a[i:j + 1]) + '\n' + b[b.index('/* --- Facelift'):])
+    open(f'{ART}/css/sjx-nahled.css', 'w').write(a[0] + '\n' + '\n'.join(a[i:j + 1]) + '\n' + b[b.index('/* --- Popisy ze šablony sjx'):])
     for f in ('triton-novy-design-pocitac.jpg', 'triton-novy-design-mobil.jpg'):
         shutil.copy(f'{SHOTS}/{f}', f'{ART}/ukazka/{f}')
-    open(f'{ART}/index.html', 'w').write(build_page('', 'ukazka/').replace('<link rel="stylesheet" href="css/simplejack.css">\n<link rel="stylesheet" href="test/sj-test.css">', '<link rel="stylesheet" href="css/sjx-nahled.css">'))
+    open(f'{ART}/index.html', 'w').write(build_page('', 'ukazka/').replace('<link rel="stylesheet" href="css/simplejack.css">', '<link rel="stylesheet" href="css/sjx-nahled.css">'))
     print('ok')
 
 main()

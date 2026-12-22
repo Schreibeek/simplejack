@@ -1,6 +1,6 @@
 # Stavebnice popisů produktů SimpleJack - pravidla pro AI
 
-Verze 0.3, 22. 12. 2026. Stránka s náhledy: https://schreibeek.github.io/simplejack/popisy/
+Verze 0.4, 22. 12. 2026. Stránka s náhledy: https://schreibeek.github.io/simplejack/popisy/
 
 Píšeš popis produktu pro e-shop simplejack.cz (Shoptet). SimpleJack prodává zátěžové podlahy: vinylové, gumové a plastové dlaždice do garáží, dílen, skladů a posiloven. Výstup je HTML, které se vloží do pole Popis v Shoptetu. Vzhled řeší CSS webu, ty píšeš jen obsah ve třídách níže.
 
@@ -31,7 +31,7 @@ Píšeš popis produktu pro e-shop simplejack.cz (Shoptet). SimpleJack prodává
 
 - **Vinyl** (schváleno; Triton, Lara, Miranda, Flexor, Solum, Caladan, Stelar, Tex.) Vzor: Triton Positron. Celá kostra. Záruku 12 let jen u Tritonu, Lary a Mirandy, ostatní podle adminu (Solum Skin má 2 roky).
 - **Vinyl ECO** (schváleno; Eco Triton, Eco Stelar, Trantor, Lara a Miranda ECO.) Vzor: (Test) Eco Lara. Pozor na záruku: Eco Triton má 2 roky, takže bez karty se zárukou a bez výhody Záruka 12 let.
-- **Sety Style** (schváleno; TP01 až TP26, ETP01 až ETP09.) Jako vinyl. Popis musí být celý v <div class="sjx"> (35 setům dnes chybí, facelift ho doplní sám). Nadpis zkontrolovat, TP12 má nadpis Tritonu.
+- **Sety Style** (schváleno; TP01 až TP26, ETP01 až ETP09.) Jako vinyl. Popis musí být celý v <div class="sjx"> (35 setům dnes chybí, web ho doplní sám). Nadpis zkontrolovat, TP12 má nadpis Tritonu.
 - **Guma** (návrh; PuzzleGym, PuzzleAlto, Vulcan a další.) Stejná kostra, jiný obsah: bez vinylového videa, bez karty se zárukou, výhody a tooltipy jen ověřené. Dotazy psané pro gumu (záložka Časté dotazy u gumy není).
 - **Plast** (návrh; Dagoba, Cosmo, Monos, Fobos.) Stejná kostra jako guma, ale karta se zárukou ano (Dagoba 5 let, Cosmo a Monos 10 let).
 - **Doplňky** (návrh; Nájezdy, rohy, soklové lišty.) Krátce: úvod, lišta se 3 fakty (rozměr, barvy, k jaké podlaze pasuje) a karta Pasuje k podlahám. Bez videa, výhod a banneru.
@@ -130,7 +130,7 @@ Návod k pokládce nebo ukázka produktu z YouTube přes celou šířku popisu, 
 
 Krátký výčet, který se dá přelétnout očima. Na počítači dva sloupce, na mobilu jeden.
 
-- 6 nebo 8 výhod, aby mřížka neměla díru. 3 až 6 slov, bez tečky.
+- 6 nebo 8 výhod, aby mřížka neměla díru. Bez tečky a na jeden řádek: nejvýš 32 znaků, s tooltipem 29. Odvětrávání proti vlhkosti, ne Odvětrávaná podlaha proti vlhkosti.
 - Jen výhody, které produkt opravdu má. Záruka 12 let jen u řad, které ji mají.
 - Ikona se doplní sama podle slov: pokládka (dílek), údržba (jiskra), výroba (továrna), protiskluz (bota), teplo (topení), vlhkost nebo odvětrání (vzduch), vibrace (vlna), záruka (štít), životnost (hodiny), recyklace (šipky), antistatické (blesk), oheň (plamen), odolnost (štít). Jinak fajfka. Jinou zadáte třídou: <div class="sjx-benefit sjx-i-shield">.
 - Tooltip (i) se doplní sám: u pokládky jen u vinylu (text je o zámcích vinylu, u gumy a plastu se nepřidá), u údržby když popis zmiňuje PUR lak, u odvětrávání když zmiňuje ventilační kanálky. Na počítači bublina po najetí myší, na mobilu se rozbalí pod položkou.
@@ -147,7 +147,7 @@ Krátký výčet, který se dá přelétnout očima. Na počítači dva sloupce,
     <div class="sjx-benefit">Snadná a rychlá údržba</div>
     <div class="sjx-benefit">Kvalitní česká výroba</div>
     <div class="sjx-benefit">Bezpečný protiskluzový povrch</div>
-    <details class="sjx-benefit"><summary class="sjx-i-air">Odvětrávaná podlaha proti vlhkosti<span class="sjx-tip">Ventilační kanálky na spodní straně nechají podklad větrat. Vlhkost se nedrží, nic nezahnívá ani nezapáchá.</span></summary></details>
+    <details class="sjx-benefit"><summary class="sjx-i-air">Odvětrávání proti vlhkosti<span class="sjx-tip">Ventilační kanálky na spodní straně nechají podklad větrat. Vlhkost se nedrží, nic nezahnívá ani nezapáchá.</span></summary></details>
   </div>
 </section>
 ```

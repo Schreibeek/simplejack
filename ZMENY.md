@@ -4,6 +4,10 @@ Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzh
 
 ## 22. 12. 2026
 
+- Nový vzhled popisů ze šablony sjx pro všechny zákazníky (schválil David), předtím jen v testovací verzi od 7. 12. Týká se 47 vinylů: 12 dlaždic a 35 setů Style. Úvodní lišta jsou 3 dlaždice s ikonou, v kartách a u výhod jsou ikony místo šipek a fajfek, u pokládky, údržby a odvětrávání tooltip (i). Sety Style mají petrolejové nadpisy místo černých. Kód je v js/simplejack.js, styly v css/simplejack.css pod html.sj-sjx, i s tabulkou technického popisu (sjx-specs). HTML v Shoptetu beze změny. Vrácení: v js/simplejack.js vypnout řádek root.classList.add('sj-sjx') a volání run().
+- Kratší výhody v popisech, ať jsou na počítači na jednom řádku: Odvětrávání proti vlhkosti (39 produktů), Pokládka bez lepidel a čekání a Eco řešení z recyklátu (po jednom produktu), Skrytý zámek bez viditelných spár a Antistatická, vhodná do kanceláří (Kaitan Premium). V Shoptetu zůstává původní text, vyměňuje ho js/simplejack.js (SJX_SHORT).
+- Stavebnice popisů 0.4: kratší výhoda o vlhkosti v bloku i v kostře, pravidlo na délku výhod (32 znaků, s tooltipem 29).
+- V testovací verzi (?sjtest=1) zůstává jen panel doplňků.
 - Vzorek podlahy ZDARMA na kartě produktu má pro všechny zákazníky kratší text: Nemůžete se rozhodnout? Objednejte si ukázkový díl. Na počítači od 1280 px se vejde na jeden řádek (do 1440 px menším písmem a užším tlačítkem). Původní text zůstává v HTML kódu Shoptetu (zápatí), vyměňuje ho js/simplejack.js.
 - Testovací verze (?sjtest=1): panel Nepovinné doplňky k podlaze má kratší nadpis (Freelo 33265706). Text o stejné barvě jako u podlahy se přesunul do tooltipu (i), stejného jako u kalkulátoru plochy.
 - Stavebnice popisů 0.3 (Freelo 31627114): nový blok Technický popis (třída sjx-specs), tabulka údajů z technického listu před častými dotazy. Je v blocích, v kostře, v tabulce podle typu produktu i v pravidlech pro AI. Předlohou byly tabulky u Dynasty KG20 a Ganima Skin, vzhled je podle šablony sjx.

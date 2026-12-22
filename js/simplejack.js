@@ -1167,3 +1167,104 @@ document.addEventListener('DOMContentLoaded', function () {
     try { shortTabNames(); } catch (e) { log('názvy záložek: chyba', e); }
   });
 })();
+
+// Popisy ze šablony sjx: ikony, dlaždice v úvodní liště a tooltipy u výhod
+// Pro všechny od 22. 12. 2026 (předtím testovací verze). Styly jsou v css/simplejack.css pod html.sj-sjx.
+// Bez úprav HTML v Shoptetu, rozložení zůstává, přibydou ikony (třídy sjx-i-*):
+// - úvodní lišta .sjx-strip: místo pruhu s oranžovým okrajem 3 dlaždice s ikonou podle textu,
+// - karta Skvěle se hodí na: ikona podle místa místo šipky, ostatní seznamy v kartách fajfka,
+// - výhody .sjx-benefit: ikona podle textu místo kroužku s fajfkou. Co nesedí na žádné slovo, má fajfku. Dlouhé texty zkrátí SJX_SHORT.
+// Tooltip s vysvětlením u výhody pokládky (ne u gumy a plastu), u údržby jen když popis zmiňuje PUR lak, u odvětrávání jen když popis
+// zmiňuje ventilační kanálky. Je to <details>: vpravo (i), na počítači bublina po najetí myší nebo kliknutí, na mobilu
+// se rozbalí pod položkou. Popisy bez obalu <div class="sjx"> (35 setů Style) ho dostanou na .basic-description.
+// Stavebnice popisů (popisy/build_popisy.py) si odsud bere kód od SJX_STRIP po konec sjxFacelift.
+
+(function () {
+  'use strict';
+  var d = document;
+  var root = d.documentElement;
+  function qs(sel, ctx) { return (ctx || d).querySelector(sel); }
+  function qsa(sel, ctx) { return Array.prototype.slice.call((ctx || d).querySelectorAll(sel)); }
+  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function low(s) { return norm(s).toLowerCase(); }
+  function log() { try { console.info.apply(console, ['[sj-popisy]'].concat([].slice.call(arguments))); } catch (x) {} }
+
+  var SJX_STRIP = [
+    [/pokladk|puzzle|zvladnete/, 'puzzle'], [/dlazdic|rozmer/, 'tiles'], [/vyrob/, 'factory'], [/zaruk/, 'warranty'],
+    [/zatiz|nosnost/, 'weight'], [/tloust/, 'layers'], [/recykl|eco/, 'recycle']
+  ];
+  var SJX_BENEFIT = [
+    [/pokladk|zamek|spar/, 'puzzle'], [/udrzb|prach/, 'sparkle'], [/vyrob/, 'factory'], [/protiskluz/, 'slip'],
+    [/tepl/, 'heating'], [/vlhk|odvetr/, 'air'], [/vibrac|tlum/, 'damping'], [/zaruk/, 'warranty'],
+    [/zivotnost/, 'clock'], [/eco|recykl/, 'recycle'], [/antistat/, 'bolt'], [/bakteri/, 'shield'],
+    [/ohen|bfl/, 'flame'], [/odolnost/, 'shield']
+  ];
+  var SJX_USE = [
+    [/garaz/, 'car'], [/autoservis|pneuservis|diln|hobby/, 'wrench'], [/posilovn/, 'dumbbell'],
+    [/sklad|haly|manufaktur|vyrob/, 'warehouse'], [/prodejn|obchod|showroom|komercn|uceb|vystav|terminal|cekar/, 'users'],
+    [/kancelar|pracovn|zasedac|chodb|pradel|zazemi|satn|hygien|recepc|vstup|sklep/, 'home']
+  ];
+  // [text výhody, podmínka v celém popisu (null = vždy), vysvětlení, výjimka (popis nebo název produktu, kde tooltip nebude)]
+  var SJX_TIP = [
+    [/pokladk/, null, 'Zámky do sebe zacvaknete bez lepení. Stačí rovný podklad a pokládáte postupně, prostor nemusíte odstavit.', /gumov|plastov|pryz/],
+    [/udrzb/, /\bpur\b/, 'Do náročných provozů je varianta s matným PUR lakem. Zvedá odolnost povrchu a usnadňuje čištění.'],
+    [/vlhk|odvetr/, /ventilacn/, 'Ventilační kanálky na spodní straně nechají podklad větrat. Vlhkost se nedrží, nic nezahnívá ani nezapáchá.']
+  ];
+  // delší výhody, které se na počítači lámaly na dva řádky (David 22. 12. 2026). V Shoptetu je u hotových popisů původní text,
+  // nové popisy mají rovnou krátký ze stavebnice. Na počítači se vejde 32 znaků, s tooltipem 29.
+  var SJX_SHORT = {
+    'Odvětrávaná podlaha proti vlhkosti': 'Odvětrávání proti vlhkosti',
+    'Suchá pokládka bez lepidel a čekání': 'Pokládka bez lepidel a čekání',
+    'Eco řešení z recyklovaných materiálů': 'Eco řešení z recyklátu',
+    'Skrytý zámek — žádné viditelné spáry': 'Skrytý zámek bez viditelných spár',
+    'Antistatická — vhodná do kanceláří s elektronikou': 'Antistatická, vhodná do kanceláří'
+  };
+  function plain(s) { return low(s).normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function pick(rules, text) { var t = plain(text); for (var i = 0; i < rules.length; i++) if (rules[i][0].test(t)) return rules[i][1]; return 'check'; }
+  function sjxFacelift() {
+    var n = 0, tips = 0;
+    qsa('#description .basic-description').forEach(function (b) {
+      if (b.getAttribute('data-sjx-face')) return;
+      if (!qs('.sjx-strip, .sjx-benefits, .sjx-duo, .sjx-hero', b)) return;
+      b.setAttribute('data-sjx-face', '1');
+      if (!b.classList.contains('sjx') && !qs('.sjx', b) && !b.closest('.sjx')) b.classList.add('sjx');
+      var h1 = qs('h1'), all = plain(b.textContent + ' ' + (h1 ? h1.textContent : ''));
+      // ikonu, kterou autor popisu zadal sám (třída sjx-i-*), skript nemění; ručně napsaný tooltip (details.sjx-benefit) také ne
+      function hasIco(e) { return /(^|\s)sjx-i-/.test(e.className); }
+      // ikona lišty podle hlavního textu, malý text <small> rozhoduje, jen když hlavní nic nenajde
+      qsa('.sjx-strip > div', b).forEach(function (e) {
+        if (!hasIco(e)) {
+          var sm = qs('small', e), k = pick(SJX_STRIP, sm ? e.textContent.replace(sm.textContent, '') : e.textContent);
+          if (k === 'check' && sm) k = pick(SJX_STRIP, sm.textContent);
+          e.classList.add('sjx-i-' + k);
+        }
+        n++;
+      });
+      qsa('.card', b).forEach(function (c) {
+        var h = qs('h3, h4', c), use = h && /hodi/.test(plain(h.textContent));
+        qsa('ul > li', c).forEach(function (li) { if (!hasIco(li)) li.classList.add('sjx-i-' + (use ? pick(SJX_USE, li.textContent) : 'check')); n++; });
+      });
+      qsa('.sjx-benefit', b).forEach(function (e) {
+        if (e.tagName === 'DETAILS') { n++; return; }
+        var own = (e.className.match(/(^|\s)(sjx-i-[a-z]+)/) || [])[2];
+        var full = norm(e.textContent), t = SJX_SHORT[full] || full, ico = own || 'sjx-i-' + pick(SJX_BENEFIT, t), pt = plain(t), tip = null;
+        SJX_TIP.forEach(function (r) { if (!tip && r[0].test(pt) && (!r[1] || r[1].test(all)) && !(r[3] && r[3].test(all))) tip = r[2]; });
+        n++;
+        if (!tip) { if (t !== full) e.textContent = t; e.classList.add(ico); return; }
+        var det = d.createElement('details'), sum = d.createElement('summary'), sp = d.createElement('span');
+        det.className = 'sjx-benefit'; sum.className = ico; sum.textContent = t; sp.className = 'sjx-tip'; sp.textContent = tip;
+        sum.appendChild(sp); det.appendChild(sum); e.parentNode.replaceChild(det, e); tips++;
+      });
+    });
+    if (n) log('facelift popisu: ikony u ' + n + ' položek, tooltipy ' + tips);
+  }
+
+  if (!d.body || !d.body.classList.contains('type-detail')) return;
+  // styly jsou v css/simplejack.css; když prohlížeč má z mezipaměti starší verzi bez nich, nic neměnit
+  if (!getComputedStyle(root).getPropertyValue('--sj-sjx-css').trim()) { log('chybí styly v simplejack.css, nic neměním'); return; }
+  root.classList.add('sj-sjx');
+  function run() { try { sjxFacelift(); } catch (e) { log('chyba', e); } }
+  // skript je v zápatí, popis už na stránce je: hned, ať vzhled neproblikne
+  run();
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', run);
+})();
