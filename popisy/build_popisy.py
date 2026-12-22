@@ -88,7 +88,7 @@ BLOCKS = [
 </section>'''),
  dict(id='vyhody', name='Výhody s ikonami a tooltipy', cls='sjx-benefits, sjx-benefit',
   what='Krátký výčet, který se dá přelétnout očima. Na počítači dva sloupce, na mobilu jeden.',
-  rules=['6 nebo 8 výhod, aby mřížka neměla díru. Bez tečky a na jeden řádek: nejvýš 32 znaků, s tooltipem 29. Odvětrávání proti vlhkosti, ne Odvětrávaná podlaha proti vlhkosti.',
+  rules=['6 nebo 8 výhod, aby mřížka neměla díru. Bez tečky a na jeden řádek: nejvýš 32 znaků, s tooltipem 29 (náhled na téhle stránce je užší než web). Odvětrávání proti vlhkosti, ne Odvětrávaná podlaha proti vlhkosti.',
          'Jen výhody, které produkt opravdu má. Záruka 12 let jen u řad, které ji mají.',
          'Ikona se doplní sama podle slov: pokládka (dílek), údržba (jiskra), výroba (továrna), protiskluz (bota), teplo (topení), vlhkost nebo odvětrání (vzduch), vibrace (vlna), záruka (štít), životnost (hodiny), recyklace (šipky), antistatické (blesk), oheň (plamen), odolnost (štít). Jinak fajfka. Jinou zadáte třídou: &lt;div class="sjx-benefit sjx-i-shield"&gt;.',
          'Tooltip (i) se doplní sám: u pokládky jen u vinylu (text je o zámcích vinylu, u gumy a plastu se nepřidá), u údržby když popis zmiňuje PUR lak, u odvětrávání když zmiňuje ventilační kanálky. Na počítači bublina po najetí myší, na mobilu se rozbalí pod položkou.',
