@@ -2,6 +2,14 @@
 
 Co se na webu změnilo a kdy. Nové záznamy patří nahoru. Drobné úpravy vzhledu (mezery, odsazení) se sem nepíšou.
 
+## 31. 12. 2026
+
+- Nepovinné doplňky k podlaze pod Do košíku pro všechny zákazníky (Freelo 33265706, schválil David), předtím jen v testovací verzi. Ukazují se u 64 podlah.
+- Co se ke které podlaze nabídne, je teď napevno podle řady (sadu potvrdil Láďa) a nezávisí na párování Souvisejících produktů. Triton, Lara, Miranda: nájezd, soklová a podkladní lišta. Eco varianty a Solum: nájezd a lišty QL a SL, Ganima jen lišty. Flexor, Dagoba, Trantor: nájezdy a lišty QL a SL. Guma Puzzle: nájezd, kde není, gumová lišta (PP k PP, PA k PA), k tomu QL a SL. Rohy se nenabízí.
+- Oprava barev: soklová lišta Lara šla do košíku vždycky v grafitu, teď v barvě podlahy a s její cenou a fotkou. U barev Eco+ (Eco Triton) se nabízí nájezd z řady Eco+ místo hlášky, že v barvě není.
+- Panel hlídá minimální odběr (nájezdy PP20 a PP25 4 ks, gumové lišty 50 a 20 ks), neukáže vyprodaný díl ani díl, jehož stránka nejde načíst. U nájezdu Miranda je místo Přidat odkaz Vybrat typ, protože má typy A až D (dřív se vždy přidal typ A).
+- Testovací verze (?sjtest=1) je prázdná, jen se štítkem.
+
 ## 22. 12. 2026
 
 - Nový vzhled popisů ze šablony sjx pro všechny zákazníky (schválil David), předtím jen v testovací verzi od 7. 12. Týká se 47 vinylů: 12 dlaždic a 35 setů Style. Úvodní lišta jsou 3 dlaždice s ikonou, v kartách a u výhod jsou ikony místo šipek a fajfek, u pokládky, údržby a odvětrávání tooltip (i). Sety Style mají petrolejové nadpisy místo černých. Kód je v js/simplejack.js, styly v css/simplejack.css pod html.sj-sjx, i s tabulkou technického popisu (sjx-specs). HTML v Shoptetu beze změny. Vrácení: v js/simplejack.js vypnout řádek root.classList.add('sj-sjx') a volání run().
