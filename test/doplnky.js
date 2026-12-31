@@ -26,7 +26,8 @@
   var ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   /* ---------- díly: u adresa, l popisek (jinak popisek řádku), plus díl pro barvy Eco+, pick varianta, která se nabízí,
-     choose vybírá se na kartě dílu, any náhradní barva, unit jednotka ceny, imgs fotky barev, když je varianty nemají ---------- */
+     choose vybírá se na kartě dílu, any náhradní barva, unit jednotka ceny, hint poznámka za cenou (na mobilu se neukazuje),
+     imgs fotky barev, když je varianty nemají ---------- */
   var P = {
     triPos: { u: '/vinylovy-najezd-simplejack-triton-positron/' },
     triCry: { u: '/vinylovy-najezd-simplejack-triton-crystal/' },
@@ -44,7 +45,7 @@
     sLara: { u: '/soklova-lista-simplejack-lara-negatron/', imgs: { 'grafit': '16826-4_', 'černá': '16826-2_', 'šedá': '16826-6_', 'modrá': '16826-3_', 'červená': '16826-7_', 'žlutá': '16826-8_', 'zelená': '16826-5_' } },
     sMiranda: { u: '/soklova-lista-simplejack-miranda-negatron/' },
     base: { u: '/podkladni-lista-simplejack/', any: 'černá' },
-    ql: { u: '/vinylova-soklova-lista-simplejack-ql-50x20-mm/', pick: /délka:\s*5 m/i, unit: 'role 5 m' },
+    ql: { u: '/vinylova-soklova-lista-simplejack-ql-50x20-mm/', pick: /délka:\s*5 m/i, unit: 'role 5 m', hint: 'samolepicí' },
     sl: { u: '/vinylova-soklova-lista-simplejack-sl-47x18-mm/', unit: 'm' },
     fChM: { u: '/cerny--pvc--vinylovy-najezd--samec--pro-dlazdice-tenax-48-x-7-x-0-8-cm/' },
     fChF: { u: '/cerny--pvc--vinylovy-najezd--samice--pro-dlazdice-tenax-48-x-5-1-x-0-8-cm/' },
@@ -72,7 +73,7 @@
     sPA: { u: '/gumova-soklova-podlahova-lista-simplejack-pa8-198-x-7-x-0-8-cm/', l: 'Gumová lišta' }
   };
   function slot(l, parts, more) { var s = { l: l, parts: parts }, k; for (k in (more || {})) s[k] = more[k]; return s; }
-  function strips() { return [slot('Soklová lišta QL, samolepicí', ['ql'], { strip: true }), slot('Soklová lišta SL', ['sl'], { strip: true })]; }
+  function strips() { return [slot('Soklová lišta QL', ['ql'], { strip: true }), slot('Soklová lišta SL', ['sl'], { strip: true })]; }
 
   /* podlaha podle názvu -> { slots: řádky panelu, color: pevná barva dílů (podlaha bez výběru barvy), own: false = díly jsou v jiné barvě
      než podlaha, barva se napíše k názvu dílu }, nebo null = bez panelu */
@@ -83,12 +84,12 @@
     if (/ triton /.test(n)) {
       var t = / crystal /.test(n) ? 'Cry' : / planet /.test(n) ? 'Pla' : / (positron|granit) /.test(n) ? 'Pos' : '';
       if (!t) return null;
-      if (!eco) return { slots: [slot('Nájezd', ['tri' + t]), slot('Soklová lišta', ['sTri' + t]), slot('Podkladní lišta', ['base'])] };
+      if (!eco) return { slots: [slot('Nájezd', ['tri' + t]), slot('Soklová lišta', ['sTri' + t], { skirt: true }), slot('Podkladní lišta', ['base'], { base: true })] };
       return { slots: [slot('Nájezd', (t === 'Pos' ? ['ecoPos'] : ['tri' + t]).concat('plus' + t))].concat(strips()) };
     }
     if (/ (lara|miranda) /.test(n)) {
       var m = / miranda /.test(n);
-      return { slots: [slot('Nájezd', [m ? 'miranda' : 'lara'])].concat(eco ? strips() : [slot('Soklová lišta', [m ? 'sMiranda' : 'sLara']), slot('Podkladní lišta', ['base'])]) };
+      return { slots: [slot('Nájezd', [m ? 'miranda' : 'lara'])].concat(eco ? strips() : [slot('Soklová lišta', [m ? 'sMiranda' : 'sLara'], { skirt: true }), slot('Podkladní lišta', ['base'], { base: true })]) };
     }
     if (/ solum /.test(n)) return { slots: [slot('Nájezd', ['solum'])].concat(strips()) };
     if (/ ganima /.test(n)) return { slots: strips() };
@@ -222,7 +223,7 @@
       function set(o) { for (var x in o) out[x] = o[x]; return out; }
       if (!dt) return null;
       out.name = dt.name;
-      out.len = p.unit ? null : dt.len;
+      out.hint = p.hint || (p.unit || !dt.len ? '' : '1 ks = ' + (dt.len >= 100 ? dt.len / 100 + ' m' : dt.len + ' cm').replace('.', ','));
       if (dt.single) return dt.single.sold ? null : set({ ok: true, priceId: dt.single.id, price: dt.single.price, min: dt.single.min });
       var vars = dt.vars.filter(function (v) { return !v.sold; });
       if (p.pick) { var pv = vars.filter(function (v) { return p.pick.test(v.text); }); if (pv.length) vars = pv; }
@@ -259,7 +260,9 @@
       var rows = R.slots.map(function (s) { return { s: s, st: state(s) }; }).filter(function (r) { return r.st; });
       var strip = rows.filter(function (r) { return r.s.strip; }), good = strip.filter(function (r) { return !r.st.missing; });
       var keep = good.length ? good : strip.slice(0, 1);
-      return rows.filter(function (r) { return !r.s.strip || keep.indexOf(r) !== -1; });
+      // podkladní lišta drží soklovou, bez soklové v barvě podlahy se nenabízí
+      var skirt = rows.filter(function (r) { return r.s.skirt; })[0], noBase = !skirt || !!skirt.st.missing;
+      return rows.filter(function (r) { return r.s.strip ? keep.indexOf(r) !== -1 : !(r.s.base && noBase); });
     }
 
     /* vykreslení: hlavička a seznam rovnou zobrazený (varianta A) */
@@ -281,9 +284,8 @@
     });
     d.addEventListener('click', function (e) { if (!info.contains(e.target)) tip.classList.remove('is-visible'); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') tip.classList.remove('is-visible'); });
-    var hasBase = R.slots.some(function (s) { return s.parts[0] === 'base'; });
     function renderHead(rows) {
-      var color = tileColor();
+      var color = tileColor(), hasBase = rows.some(function (r) { return r.s.base; });
       // podlaha bez výběru barvy nebo žádný díl v její barvě: bez tooltipu
       info.hidden = !byColor || (ready && !!color && rows.every(function (r) { return r.st.missing; }));
       var who = hasBase ? 'Nájezd a soklová lišta' : 'Doplňky';
@@ -306,7 +308,7 @@
         sub.innerHTML = (v.from ? 'od ' : '') + '<b></b> / <span></span>';
         qs('b', sub).textContent = kc(v.price);
         qs('span', sub).textContent = v.unit + (v.min > 1 ? ', min. ' + v.min + ' ks' : '');
-        if (v.len && !(v.min > 1)) { var h = el('span', 'sj-acc__hint'); h.textContent = '1 ks = ' + String(v.len).replace('.', ',') + ' cm'; sub.appendChild(h); }
+        if (v.hint && !(v.min > 1)) { var h = el('span', 'sj-acc__hint'); h.textContent = v.hint; sub.appendChild(h); }
       }
       text.appendChild(sub);
       li.appendChild(text);
